@@ -1,0 +1,13 @@
+{
+  "name": "mbti-personality-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "16가지 성격유형(MBTI 스타일) 간이 검사 - 단일 페이지 정적 사이트",
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o style.css --minify",
+    "watch:css": "tailwindcss -i src/input.css -o style.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
