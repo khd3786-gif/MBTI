@@ -3,10 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>나의 성격 유형 알아보기 | 16가지 성격 유형 간이 검사</title>
+
+  <!-- ===================== SEO ===================== -->
+  <title>무료 MBTI 검사 | 16가지 성격유형 테스트 · 인지기능·궁합·직업까지</title>
+  <meta name="description" content="설치 없이 브라우저에서 바로 하는 무료 MBTI 성격유형 검사. 20문항으로 4가지 지표(E/I·S/N·T/F·J/P)를 분석하고, 유형별 강점·약점, 인지기능 스택, 어울리는 직업, 궁합, 성장 조언까지 전문적으로 제공합니다." />
+  <meta name="keywords" content="MBTI, MBTI 검사, 무료 MBTI, MBTI 테스트, 성격유형 검사, 성격 테스트, 16가지 성격유형, 16 personalities, MBTI 궁합, 인지기능, ENFP, INFJ, INTJ, ISTP, 성격유형별 직업" />
+  <meta name="author" content="MBTI 성격유형 검사" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <!-- 배포 후 실제 도메인으로 교체하세요.
+  <link rel="canonical" href="https://your-domain.vercel.app/" /> -->
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="무료 MBTI 검사 | 나의 16가지 성격유형 알아보기" />
+  <meta property="og:description" content="20문항 3분. 4가지 지표 분석 + 유형별 강점·약점, 인지기능, 직업, 궁합, 성장 조언까지 한 번에." />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:image" content="og-image.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="무료 MBTI 검사 | 나의 16가지 성격유형 알아보기" />
+  <meta name="twitter:description" content="20문항 3분. 강점·약점, 인지기능, 직업, 궁합, 성장 조언까지." />
+  <meta name="twitter:image" content="og-image.svg" />
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "무료 MBTI 성격유형 검사",
+    "description": "20문항으로 4가지 지표를 분석하는 무료 MBTI 간이 검사. 유형별 강점·약점, 인지기능, 직업, 궁합, 성장 조언 제공.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": "ko",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "검사에 얼마나 걸리나요?", "acceptedAnswer": { "@type": "Answer", "text": "20문항이며 약 3분이면 충분합니다. 중간에 이전 문항으로 돌아가 답을 바꿀 수 있습니다." } },
+      { "@type": "Question", "name": "결과가 정확한가요?", "acceptedAnswer": { "@type": "Answer", "text": "간이 검사라 그날의 기분과 상황에 따라 한두 글자가 달라질 수 있습니다. 여러 번 해도 같게 나오는 글자일수록 뚜렷한 성향입니다." } },
+      { "@type": "Question", "name": "개인정보가 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "모든 계산은 브라우저 안에서만 이루어집니다. 답변과 결과는 서버로 전송되거나 저장되지 않습니다." } },
+      { "@type": "Question", "name": "정식 MBTI 검사와 같나요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 정식 MBTI 검사는 공인 문항과 전문가 해석이 포함된 유료 도구입니다. 이 사이트는 융과 마이어스의 이론을 참고한 무료 간이 버전입니다." } }
+    ]
+  }
+  </script>
+
+  <!-- ===================== Styles ===================== -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -16,74 +73,171 @@
       },
     };
   </script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
-    html { -webkit-text-size-adjust: 100%; }
-    body { -webkit-font-smoothing: antialiased; }
-    .screen { transition: opacity .22s ease, transform .22s ease; }
-    .screen.is-hidden { opacity: 0; transform: translateY(8px); pointer-events: none; }
-    .bar-fill { transition: width .6s cubic-bezier(.22,1,.36,1); }
-    .toast { transition: opacity .3s ease, transform .3s ease; }
-    @keyframes pop { 0% { transform: scale(.96); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-    .pop { animation: pop .28s ease both; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    .screen { transition: opacity .24s ease, transform .24s ease; }
+    .screen.is-hidden { opacity: 0; transform: translateY(10px); pointer-events: none; }
+    .bar-fill { transition: width .7s cubic-bezier(.22,1,.36,1); }
+    @keyframes pop { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .pop { animation: pop .3s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp .45s ease both; }
+    .acc-body { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
     ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(120,130,150,.35); border-radius: 999px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    }
   </style>
+  <script>
+    // FOUC 방지: 페인트 전에 다크모드 클래스 적용
+    (function () {
+      try {
+        var saved = localStorage.getItem('mbti-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 text-slate-800 font-sans">
 
-  <div class="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center px-4 py-8 sm:py-12">
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans transition-colors">
 
-    <!-- ================= INTRO SCREEN ================= -->
-    <section id="intro-screen" class="screen w-full">
-      <div class="pop rounded-3xl border border-white/60 bg-white/80 p-8 shadow-xl shadow-indigo-200/50 backdrop-blur-sm sm:p-12">
+  <!-- ===================== Header ===================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-slate-50/85 backdrop-blur-md dark:border-slate-800/70 dark:bg-slate-950/85">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+      <button id="brand-btn" class="flex items-center gap-2 font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-purple-500 text-white shadow">M</span>
+        <span>성격유형 검사</span>
+      </button>
+      <button id="theme-toggle" aria-label="다크 모드 전환"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">
+        <span class="dark:hidden">🌙</span>
+        <span class="hidden dark:inline">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-3xl px-4 pb-16 pt-6 sm:pt-10">
+
+    <!-- ============================================================
+         INTRO SCREEN
+    ============================================================ -->
+    <section id="intro-screen" class="screen">
+      <!-- Hero -->
+      <div class="pop rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:p-12">
         <div class="mb-6 flex justify-center">
-          <span class="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-500 text-4xl shadow-lg shadow-indigo-300/50">🧭</span>
+          <span class="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-500 text-4xl shadow-lg shadow-indigo-300/50 dark:shadow-none">🧭</span>
         </div>
-        <p class="mb-2 text-center text-sm font-semibold tracking-widest text-indigo-500">16 PERSONALITIES · 간이 검사</p>
-        <h1 class="mb-4 text-center text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
+        <p class="mb-2 text-center text-sm font-semibold tracking-widest text-indigo-500 dark:text-indigo-400">16 PERSONALITIES · 무료 간이 검사</p>
+        <h1 class="mb-4 text-center text-3xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-4xl">
           나의 성격 유형<br class="sm:hidden" /> 알아보기
         </h1>
-        <p class="mx-auto mb-8 max-w-md text-center text-base leading-relaxed text-slate-500">
-          12개의 간단한 질문으로 나의 성향을 4가지 축(E/I · S/N · T/F · J/P)으로 분석합니다.
-          약 2분이면 충분해요. 지금 바로 나를 대표하는 4글자를 확인해 보세요.
+        <p class="mx-auto mb-7 max-w-md text-center text-base leading-relaxed text-slate-500 dark:text-slate-400">
+          20개의 질문으로 나의 성향을 네 가지 축으로 분석하고,
+          유형별 강점·약점부터 인지기능, 어울리는 직업, 궁합까지 한눈에 확인하세요.
         </p>
+        <div class="mb-7 flex flex-wrap justify-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">20문항</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">약 3분</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">완전 무료</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">설치·로그인 없음</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">데이터 저장 안 함</span>
+        </div>
         <button id="start-btn"
-          class="group flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 px-6 py-4 text-lg font-bold text-white shadow-lg shadow-indigo-300/50 transition hover:from-indigo-600 hover:to-purple-600 hover:shadow-xl active:scale-[.98]">
+          class="group flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 px-6 py-4 text-lg font-bold text-white shadow-lg shadow-indigo-300/50 transition hover:from-indigo-600 hover:to-purple-600 hover:shadow-xl active:scale-[.98] dark:shadow-none">
           테스트 시작하기
           <span class="transition group-hover:translate-x-1">→</span>
         </button>
-        <p class="mt-4 text-center text-xs text-slate-400">※ 본 검사는 재미를 위한 간이 버전이며 공식 MBTI 검사가 아닙니다.</p>
       </div>
+
+      <!-- 이 검사로 알 수 있는 것 -->
+      <h2 class="mb-4 mt-12 text-lg font-extrabold text-slate-900 dark:text-white">이 검사로 알 수 있는 것</h2>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div class="mb-2 text-2xl">🔤</div>
+          <p class="font-bold text-slate-900 dark:text-white">4글자 유형</p>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">네 지표별 성향 비율과 뚜렷함 정도까지 그래프로 확인</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div class="mb-2 text-2xl">⚖️</div>
+          <p class="font-bold text-slate-900 dark:text-white">강점과 약점</p>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">유형별 대표 강점, 조심할 점, 성장을 위한 조언</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div class="mb-2 text-2xl">🧠</div>
+          <p class="font-bold text-slate-900 dark:text-white">인지기능·궁합·직업</p>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">주기능~열등기능 스택, 잘 맞는 유형, 어울리는 분야</p>
+        </div>
+      </div>
+
+      <!-- 4가지 지표 -->
+      <h2 class="mb-4 mt-12 text-lg font-extrabold text-slate-900 dark:text-white">4가지 지표란?</h2>
+      <div id="dichotomy-cards" class="grid gap-3 sm:grid-cols-2"></div>
+
+      <!-- MBTI란 -->
+      <h2 class="mb-4 mt-12 text-lg font-extrabold text-slate-900 dark:text-white">MBTI란 무엇인가요?</h2>
+      <div class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-[15px] leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <p>
+          <strong class="text-slate-900 dark:text-white">MBTI(Myers–Briggs Type Indicator)</strong>는 스위스의 정신의학자
+          <strong class="text-slate-900 dark:text-white">카를 구스타프 융</strong>의 심리 유형 이론을 바탕으로,
+          <strong class="text-slate-900 dark:text-white">캐서린 쿡 브릭스</strong>와 딸 <strong class="text-slate-900 dark:text-white">이저벨 브릭스 마이어스</strong>가
+          1944년에 개발한 성격 유형 검사입니다. 사람의 성향을 네 가지 지표의 조합으로 설명하며 2⁴ = 16가지 유형이 나옵니다.
+          각 지표는 "둘 중 무엇이 더 편하고 자연스러운가"를 볼 뿐, 우열이나 능력·지능을 재지 않습니다.
+        </p>
+        <p>
+          융의 이론에서 각 유형은 여덟 가지 <strong class="text-slate-900 dark:text-white">인지기능</strong>(Ni·Ne·Si·Se·Ti·Te·Fi·Fe) 중 네 가지를
+          <strong class="text-slate-900 dark:text-white">주기능 → 부기능 → 3차기능 → 열등기능</strong> 순서로 사용합니다.
+          주기능은 가장 익숙하게 쓰는 능력, 열등기능은 스트레스 상황에서 서툴게 드러나는 미숙한 영역입니다.
+          같은 네 글자라도 이 기능 위계를 함께 보면 유형을 훨씬 입체적으로 이해할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- FAQ -->
+      <h2 class="mb-4 mt-12 text-lg font-extrabold text-slate-900 dark:text-white">자주 묻는 질문</h2>
+      <div id="faq-list" class="space-y-2"></div>
+
+      <!-- Disclaimer -->
+      <p class="mt-10 rounded-2xl bg-amber-50 p-4 text-center text-xs leading-relaxed text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
+        ⚠️ 이 검사는 융·마이어스의 이론을 참고해 만든 <strong>간이 자가 진단</strong>으로, 전문가 해석이 포함된 정식 MBTI® 검사를 대체하지 않습니다.
+        결과는 자기 이해를 돕는 참고 자료로만 활용하시고, 사람을 유형으로 단정 짓는 근거로 쓰지 마세요.
+      </p>
     </section>
 
-    <!-- ================= QUIZ SCREEN ================= -->
-    <section id="quiz-screen" class="screen is-hidden hidden w-full">
-      <div class="rounded-3xl border border-white/60 bg-white/80 p-6 shadow-xl shadow-indigo-200/50 backdrop-blur-sm sm:p-10">
+    <!-- ============================================================
+         QUIZ SCREEN
+    ============================================================ -->
+    <section id="quiz-screen" class="screen is-hidden hidden">
+      <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:p-10">
         <!-- Progress -->
         <div class="mb-8">
-          <div class="mb-2 flex items-center justify-between text-sm font-semibold text-slate-500">
-            <span>진행률</span>
-            <span><span id="progress-current">1</span> / 12</span>
+          <div class="mb-2 flex items-center justify-between text-sm font-semibold text-slate-500 dark:text-slate-400">
+            <span id="progress-dim" class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs dark:bg-slate-800">에너지 방향</span>
+            <span><span id="progress-current">1</span> / 20</span>
           </div>
-          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
-            <div id="progress-bar" class="bar-fill h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width: 8.333%"></div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <div id="progress-bar" class="bar-fill h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width: 5%"></div>
           </div>
         </div>
 
         <!-- Question -->
         <div id="question-block">
-          <p class="mb-2 text-sm font-bold tracking-widest text-indigo-500">Q<span id="q-number">1</span></p>
-          <h2 id="q-text" class="mb-8 text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl">질문 내용</h2>
+          <p class="mb-2 text-sm font-bold tracking-widest text-indigo-500 dark:text-indigo-400">Q<span id="q-number">1</span></p>
+          <h2 id="q-text" class="mb-8 text-xl font-extrabold leading-snug text-slate-900 dark:text-white sm:text-2xl">질문 내용</h2>
 
           <div class="flex flex-col gap-3">
             <button data-choice="a"
-              class="choice-btn group w-full rounded-2xl border-2 border-slate-200 bg-white px-5 py-4 text-left text-base font-medium text-slate-700 transition hover:border-indigo-400 hover:bg-indigo-50 hover:shadow-md active:scale-[.99] sm:text-lg">
-              <span class="mr-3 inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-500 transition group-hover:bg-indigo-500 group-hover:text-white">A</span>
+              class="choice-btn group w-full rounded-2xl border-2 border-slate-200 bg-white px-5 py-4 text-left text-base font-medium text-slate-700 transition hover:border-indigo-400 hover:bg-indigo-50 hover:shadow-md active:scale-[.99] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:bg-slate-700 sm:text-lg">
+              <span class="mr-3 inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-500 transition group-hover:bg-indigo-500 group-hover:text-white dark:bg-slate-700 dark:text-slate-300">A</span>
               <span data-choice-text="a">선택지 A</span>
             </button>
             <button data-choice="b"
-              class="choice-btn group w-full rounded-2xl border-2 border-slate-200 bg-white px-5 py-4 text-left text-base font-medium text-slate-700 transition hover:border-purple-400 hover:bg-purple-50 hover:shadow-md active:scale-[.99] sm:text-lg">
-              <span class="mr-3 inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-500 transition group-hover:bg-purple-500 group-hover:text-white">B</span>
+              class="choice-btn group w-full rounded-2xl border-2 border-slate-200 bg-white px-5 py-4 text-left text-base font-medium text-slate-700 transition hover:border-purple-400 hover:bg-purple-50 hover:shadow-md active:scale-[.99] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-purple-500 dark:hover:bg-slate-700 sm:text-lg">
+              <span class="mr-3 inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-500 transition group-hover:bg-purple-500 group-hover:text-white dark:bg-slate-700 dark:text-slate-300">B</span>
               <span data-choice-text="b">선택지 B</span>
             </button>
           </div>
@@ -91,48 +245,47 @@
 
         <div class="mt-8 flex items-center justify-between">
           <button id="prev-btn"
-            class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 disabled:cursor-not-allowed disabled:opacity-40">
+            class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-slate-800 dark:hover:text-slate-300">
             ← 이전 질문
           </button>
           <button id="quiz-restart-btn"
-            class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-400 transition hover:bg-slate-100 hover:text-slate-600">
+            class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300">
             처음으로
           </button>
         </div>
+        <p class="mt-4 text-center text-xs text-slate-400 dark:text-slate-500">키보드 <kbd class="rounded border border-slate-300 px-1 dark:border-slate-600">A</kbd> / <kbd class="rounded border border-slate-300 px-1 dark:border-slate-600">B</kbd> · <kbd class="rounded border border-slate-300 px-1 dark:border-slate-600">←</kbd> 이전</p>
       </div>
     </section>
 
-    <!-- ================= RESULT SCREEN ================= -->
-    <section id="result-screen" class="screen is-hidden hidden w-full">
-      <div class="pop rounded-3xl border border-white/60 bg-white/80 p-6 shadow-xl shadow-indigo-200/50 backdrop-blur-sm sm:p-10">
-        <p class="mb-2 text-center text-sm font-semibold tracking-widest text-indigo-500">나의 성격 유형은</p>
-        <h2 id="result-code" class="mb-1 text-center text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500 sm:text-6xl">ENFP</h2>
-        <p id="result-alias" class="mb-6 text-center text-lg font-bold text-slate-700">재기발랄한 활동가</p>
+    <!-- ============================================================
+         RESULT SCREEN
+    ============================================================ -->
+    <section id="result-screen" class="screen is-hidden hidden"></section>
 
-        <div class="mb-8 rounded-2xl bg-slate-50 p-5">
-          <p id="result-desc" class="text-[15px] leading-relaxed text-slate-600">설명</p>
-        </div>
+  </main>
 
-        <h3 class="mb-4 text-sm font-bold tracking-widest text-slate-400">성향 비율</h3>
-        <div id="result-graph" class="mb-8 flex flex-col gap-5"></div>
+  <!-- ===================== Footer ===================== -->
+  <footer class="border-t border-slate-200 bg-white py-8 text-center text-xs leading-relaxed text-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500">
+    <p class="mx-auto max-w-lg px-4">
+      모든 계산은 브라우저 안에서만 이루어지며 답변·결과는 저장·전송되지 않습니다.<br />
+      이론 참고: C. G. Jung, <em>Psychological Types</em> (1921) · I. B. Myers, <em>Gifts Differing</em> (1980)
+    </p>
+    <p class="mt-3">© <span id="year"></span> 성격유형 간이 검사 · 재미와 자기 이해를 위한 비공식 도구</p>
+  </footer>
 
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <button id="copy-btn"
-            class="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 px-6 py-4 text-base font-bold text-white shadow-lg shadow-indigo-300/50 transition hover:from-indigo-600 hover:to-purple-600 active:scale-[.98]">
-            🔗 결과 링크 복사하기
-          </button>
-          <button id="restart-btn"
-            class="flex flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-6 py-4 text-base font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 active:scale-[.98]">
-            ↺ 테스트 다시하기
-          </button>
-        </div>
+  <!-- ===================== Modal ===================== -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-start justify-center overflow-y-auto bg-slate-900/60 p-4 backdrop-blur-sm sm:items-center">
+    <div id="modal-panel" class="pop my-8 w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:p-8" role="dialog" aria-modal="true">
+      <div class="mb-4 flex items-start justify-between">
+        <div id="modal-title"></div>
+        <button id="modal-close" aria-label="닫기" class="ml-4 inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200">✕</button>
       </div>
-    </section>
-
+      <div id="modal-body" class="space-y-6"></div>
+    </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="toast pointer-events-none fixed bottom-8 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white opacity-0 shadow-xl">
+  <div id="toast" class="pointer-events-none fixed bottom-8 left-1/2 z-[60] -translate-x-1/2 translate-y-4 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white opacity-0 shadow-xl transition-all dark:bg-white dark:text-slate-900">
     링크가 복사되었습니다 ✓
   </div>
 
@@ -141,502 +294,843 @@
     'use strict';
 
     /* =========================================================
-       1. 질문 데이터 (총 12문항: E/I, S/N, T/F, J/P 각 3문항)
-       각 문항의 a/b 선택지는 해당 축의 한쪽 성향 글자를 부여한다.
+       1. 질문 데이터 — 총 20문항 (E/I·S/N·T/F·J/P 각 5문항)
+       각 선택지의 type 이 곧 채점 대상 (선택지 순서는 무관)
     ========================================================= */
     var QUESTIONS = [
       // ---------- E / I ----------
-      {
-        dim: 'EI',
-        text: '주말에 지친 에너지를 채우는 방법에 더 가까운 것은?',
-        a: { text: '친구나 사람들을 만나 함께 시간을 보낸다.', type: 'E' },
-        b: { text: '집에서 혼자만의 시간을 보내며 재충전한다.', type: 'I' }
-      },
-      {
-        dim: 'EI',
-        text: '처음 보는 사람들과 한 자리에 있을 때 나는?',
-        a: { text: '먼저 말을 걸고 대화를 주도하는 편이다.', type: 'E' },
-        b: { text: '상대가 말을 걸어올 때까지 조용히 기다린다.', type: 'I' }
-      },
-      {
-        dim: 'EI',
-        text: '새로운 생각이 떠올랐을 때 나는?',
-        a: { text: '일단 말로 꺼내 놓으면서 생각을 정리한다.', type: 'E' },
-        b: { text: '머릿속에서 충분히 정리한 뒤에 이야기한다.', type: 'I' }
-      },
+      { dim: 'EI', text: '낯선 사람이 많은 모임에 갔을 때 나는?',
+        a: { text: '이 사람 저 사람에게 먼저 다가가 말을 건다.', type: 'E' },
+        b: { text: '아는 사람 곁에 머물며 상황을 지켜본다.', type: 'I' } },
+      { dim: 'EI', text: '오래 집중해서 일한 뒤 기운을 되찾는 방법은?',
+        a: { text: '사람들과 어울리며 에너지를 채운다.', type: 'E' },
+        b: { text: '혼자 조용히 있어야 회복된다.', type: 'I' } },
+      { dim: 'EI', text: '생각이 또렷하게 정리되는 방식은?',
+        a: { text: '말하면서 생각이 정리된다.', type: 'E' },
+        b: { text: '혼자 충분히 곱씹은 뒤에야 정리된다.', type: 'I' } },
+      { dim: 'EI', text: '새로운 사람과 친해지는 방식은?',
+        a: { text: '빠르게 여러 명과 두루 친해진다.', type: 'E' },
+        b: { text: '시간을 두고 소수와 깊게 친해진다.', type: 'I' } },
+      { dim: 'EI', text: '주말 이틀 중 하루를 잘 보냈다고 느낄 때는?',
+        a: { text: '약속을 잡아 사람들과 시간을 보냈을 때.', type: 'E' },
+        b: { text: '아무 약속 없이 온전히 쉬었을 때.', type: 'I' } },
 
       // ---------- S / N ----------
-      {
-        dim: 'SN',
-        text: '어떤 설명을 들을 때 더 편안한가?',
-        a: { text: '구체적인 사실과 실제 사례가 담긴 설명.', type: 'S' },
-        b: { text: '전체적인 맥락과 숨은 의미가 담긴 설명.', type: 'N' }
-      },
-      {
-        dim: 'SN',
-        text: '일을 진행하는 방식으로 더 나다운 것은?',
-        a: { text: '검증된 방법으로 순서대로 차근차근 한다.', type: 'S' },
-        b: { text: '새로운 방식이나 더 나은 방법을 자꾸 시도한다.', type: 'N' }
-      },
-      {
-        dim: 'SN',
-        text: '여행을 앞두고 내 머릿속은?',
-        a: { text: '준비물, 예산, 동선 등 현실적인 것에 집중한다.', type: 'S' },
-        b: { text: '그곳에서 펼쳐질 장면들을 상상하며 설렌다.', type: 'N' }
-      },
+      { dim: 'SN', text: '어떤 이야기에 더 끌리나요?',
+        a: { text: '실제 있었던 구체적인 경험담.', type: 'S' },
+        b: { text: '그 일이 의미하는 바에 대한 해석.', type: 'N' } },
+      { dim: 'SN', text: '새로운 일을 배울 때 나는?',
+        a: { text: '검증된 순서와 매뉴얼대로 익힌다.', type: 'S' },
+        b: { text: '원리를 파악해 내 방식으로 재구성한다.', type: 'N' } },
+      { dim: 'SN', text: '평소 머릿속에 더 자주 머무는 생각은?',
+        a: { text: '지금 당장 해야 할 현실적인 일들.', type: 'S' },
+        b: { text: '앞으로 벌어질 수 있는 여러 가능성.', type: 'N' } },
+      { dim: 'SN', text: '무언가를 설명할 때 나는?',
+        a: { text: '사실을 순서대로 빠짐없이 전달한다.', type: 'S' },
+        b: { text: '핵심 개념과 비유로 큰 그림을 그린다.', type: 'N' } },
+      { dim: 'SN', text: '더 신뢰가 가는 쪽은?',
+        a: { text: '직접 보고 겪은 경험.', type: 'S' },
+        b: { text: '문득 떠오른 직감과 패턴.', type: 'N' } },
 
       // ---------- T / F ----------
-      {
-        dim: 'TF',
-        text: '친구가 고민을 털어놓을 때 나는 주로?',
-        a: { text: '문제의 원인을 짚고 해결책을 함께 찾는다.', type: 'T' },
-        b: { text: '먼저 그 마음에 공감하고 위로해 준다.', type: 'F' }
-      },
-      {
-        dim: 'TF',
-        text: '중요한 결정을 내릴 때 더 크게 작용하는 것은?',
-        a: { text: '객관적인 사실과 논리적인 근거.', type: 'T' },
-        b: { text: '관련된 사람들의 감정과 관계.', type: 'F' }
-      },
-      {
-        dim: 'TF',
-        text: '누군가에게 피드백을 줄 때 나는?',
-        a: { text: '돌려 말하기보다 솔직하고 명확하게 전한다.', type: 'T' },
-        b: { text: '상대가 상처받지 않도록 표현을 고른다.', type: 'F' }
-      },
+      { dim: 'TF', text: '친구가 힘든 일을 털어놓으면 나는 먼저?',
+        a: { text: '어떻게 해결할지 방법을 함께 찾는다.', type: 'T' },
+        b: { text: '그 마음이 어떨지 헤아리고 공감한다.', type: 'F' } },
+      { dim: 'TF', text: '무언가를 판단할 때 기준으로 삼는 것은?',
+        a: { text: '그것이 맞는가, 논리적으로 타당한가.', type: 'T' },
+        b: { text: '그것이 사람들에게 어떤 영향을 주는가.', type: 'F' } },
+      { dim: 'TF', text: '의견이 부딪힐 때 나는?',
+        a: { text: '감정과 분리해 사실 관계를 따진다.', type: 'T' },
+        b: { text: '관계가 상하지 않도록 표현을 조절한다.', type: 'F' } },
+      { dim: 'TF', text: '피드백을 줄 때 나는?',
+        a: { text: '정확하게, 필요한 말을 분명히 한다.', type: 'T' },
+        b: { text: '상대의 기분을 살펴 부드럽게 말한다.', type: 'F' } },
+      { dim: 'TF', text: '결정을 내린 뒤 더 신경 쓰이는 것은?',
+        a: { text: '이 선택이 합리적이었는가.', type: 'T' },
+        b: { text: '이 선택으로 누군가 서운하지 않을까.', type: 'F' } },
 
       // ---------- J / P ----------
-      {
-        dim: 'JP',
-        text: '나의 평소 일상에 더 가까운 모습은?',
-        a: { text: '세운 계획과 일정에 따라 움직인다.', type: 'J' },
-        b: { text: '그때그때 상황에 맞춰 유연하게 흘러간다.', type: 'P' }
-      },
-      {
-        dim: 'JP',
-        text: '해야 할 일이 생겼을 때 나는?',
-        a: { text: '미리 끝내 두어야 마음이 놓인다.', type: 'J' },
-        b: { text: '마감이 다가와야 오히려 집중이 잘 된다.', type: 'P' }
-      },
-      {
-        dim: 'JP',
-        text: '내가 선호하는 여행 스타일은?',
-        a: { text: '시간대별로 동선까지 촘촘하게 계획한다.', type: 'J' },
-        b: { text: '큰 틀만 정하고 나머지는 즉흥적으로 즐긴다.', type: 'P' }
-      }
+      { dim: 'JP', text: '일정표를 대하는 나의 태도는?',
+        a: { text: '미리 짜 두고 그대로 지키려 한다.', type: 'J' },
+        b: { text: '대강만 잡고 상황을 봐서 바꾼다.', type: 'P' } },
+      { dim: 'JP', text: '해야 할 일이 생기면 나는?',
+        a: { text: '빨리 끝내 놓아야 마음이 편하다.', type: 'J' },
+        b: { text: '여유가 있으면 뒤로 미뤄 두는 편이다.', type: 'P' } },
+      { dim: 'JP', text: '여행지에서 나는?',
+        a: { text: '정해 둔 동선과 시간대로 움직인다.', type: 'J' },
+        b: { text: '그때그때 끌리는 대로 움직인다.', type: 'P' } },
+      { dim: 'JP', text: '선택을 앞두고 있을 때 나는?',
+        a: { text: '빨리 정하고 마무리 짓고 싶다.', type: 'J' },
+        b: { text: '선택지를 조금 더 열어 두고 싶다.', type: 'P' } },
+      { dim: 'JP', text: '내 방이나 책상의 상태는?',
+        a: { text: '정리된 상태를 유지하려 애쓴다.', type: 'J' },
+        b: { text: '조금 어질러져 있어도 크게 불편하지 않다.', type: 'P' } }
     ];
 
-    /* =========================================================
-       2. 16개 유형별 결과 데이터
-    ========================================================= */
-    var RESULTS = {
-      ISTJ: {
-        alias: '청렴결백한 논리주의자',
-        desc: '사실과 원칙을 중시하며 맡은 일은 끝까지 책임집니다. 조용하지만 성실하고, 체계와 규칙 안에서 안정감을 느낍니다. 감정 표현은 서툴러도 신뢰만큼은 확실하게 쌓아 가는 사람입니다. 검증된 방식으로 꾸준히 성과를 만들어 냅니다.'
-      },
-      ISFJ: {
-        alias: '용감한 수호자',
-        desc: '주변 사람을 세심하게 챙기고 헌신하는 따뜻한 조력자입니다. 드러나지 않는 곳에서 묵묵히 돕고, 약속과 책임을 소중히 여깁니다. 갈등을 피하고 안정을 추구하지만, 지켜야 할 것 앞에서는 누구보다 단단해집니다.'
-      },
-      INFJ: {
-        alias: '선의의 옹호자',
-        desc: '깊은 통찰과 신념을 지닌 이상주의자입니다. 사람의 마음과 상황의 본질을 잘 읽어 내며, 의미 있는 변화를 조용히 추구합니다. 소수의 관계에 깊이 몰입하고, 자신의 가치와 어긋나는 일에는 좀처럼 타협하지 않습니다.'
-      },
-      INTJ: {
-        alias: '용의주도한 전략가',
-        desc: '큰 그림을 그리고 장기적인 목표를 향해 치밀하게 움직입니다. 독립적이고 분석적이며, 비효율과 불합리를 견디지 못합니다. 말수는 적지만 머릿속에는 늘 여러 수 앞을 내다보는 계획이 돌아가고 있습니다.'
-      },
-      ISTP: {
-        alias: '만능 재주꾼',
-        desc: '직접 손으로 만지고 해결하는 데 능한 실용주의자입니다. 위기 상황에서도 침착하게 원리를 파악해 문제를 풉니다. 불필요한 말과 규칙을 싫어하고, 자유롭게 움직일 수 있는 환경에서 진가를 발휘합니다.'
-      },
-      ISFP: {
-        alias: '호기심 많은 예술가',
-        desc: '온화하고 겸손하며, 지금 이 순간의 감각과 아름다움을 즐깁니다. 자신만의 가치관은 뚜렷하지만 남에게 강요하지 않습니다. 경쟁보다 조화를 원하고, 말보다 행동과 취향으로 자신을 표현하는 사람입니다.'
-      },
-      INFP: {
-        alias: '열정적인 중재자',
-        desc: '따뜻한 마음과 굳은 신념을 함께 지닌 이상주의자입니다. 겉으로는 조용해 보여도 내면에는 뜨거운 가치와 상상이 흐릅니다. 사람과 세상의 가능성을 믿으며, 자신이 옳다고 느끼는 일에는 놀라운 헌신을 보입니다.'
-      },
-      INTP: {
-        alias: '논리적인 사색가',
-        desc: '호기심이 많고 개념과 원리를 파고드는 것을 즐깁니다. 기존의 틀을 의심하고 더 정확한 설명을 찾으려 합니다. 현실적인 잡무에는 관심이 적지만, 흥미로운 문제 앞에서는 시간 가는 줄 모르고 몰입합니다.'
-      },
-      ESTP: {
-        alias: '모험을 즐기는 사업가',
-        desc: '에너지가 넘치고 상황 판단이 빠른 행동파입니다. 이론보다 실전, 계획보다 실행을 선호하며 위기에서 오히려 활기를 띱니다. 사람들과 어울리기를 좋아하고, 지루한 것을 가장 참지 못합니다.'
-      },
-      ESFP: {
-        alias: '자유로운 영혼의 연예인',
-        desc: '분위기를 밝히는 데 타고난 사교적인 사람입니다. 현재의 즐거움을 만끽하고, 주변 사람까지 함께 신나게 만듭니다. 계획에 얽매이기보다 즉흥적으로 움직이며, 따뜻한 관심과 반응에서 큰 힘을 얻습니다.'
-      },
-      ENFP: {
-        alias: '재기발랄한 활동가',
-        desc: '가능성과 아이디어에 눈을 반짝이는 열정적인 사람입니다. 사람에 대한 관심이 크고, 새로운 만남과 경험에서 에너지를 얻습니다. 틀에 갇히는 것을 싫어하며, 하고 싶은 일이 생기면 주변까지 끌어들여 추진합니다.'
-      },
-      ENTP: {
-        alias: '뜨거운 논쟁을 즐기는 변론가',
-        desc: '순발력 있고 아이디어가 넘치는 토론가입니다. 익숙한 통념에 반문하고 새로운 관점을 던지는 데서 재미를 느낍니다. 도전과 변화를 즐기지만, 반복되는 마무리 작업은 지루해하는 경향이 있습니다.'
-      },
-      ESTJ: {
-        alias: '엄격한 관리자',
-        desc: '현실적이고 결단력 있는 조직가입니다. 목표와 규칙을 분명히 하고, 사람과 자원을 효율적으로 움직여 성과를 냅니다. 책임감이 강하며, 애매하게 흘러가는 상황을 정리해 앞으로 나아가게 만듭니다.'
-      },
-      ESFJ: {
-        alias: '사교적인 외교관',
-        desc: '주변을 살뜰히 챙기고 분위기를 조화롭게 유지하는 사람입니다. 사람들의 필요를 잘 알아채고 실질적인 도움을 줍니다. 소속감과 인정을 중요하게 여기며, 관계가 원만할 때 가장 큰 안정감을 느낍니다.'
-      },
-      ENFJ: {
-        alias: '정의로운 사회운동가',
-        desc: '사람의 성장을 돕고 이끄는 데 재능이 있는 따뜻한 리더입니다. 공감 능력이 뛰어나고, 공동의 목표를 향해 사람들을 하나로 모읍니다. 타인의 기대를 크게 의식하지만, 옳다고 믿는 방향으로 집단을 설득해 냅니다.'
-      },
-      ENTJ: {
-        alias: '대담한 통솔자',
-        desc: '목표를 세우면 강한 추진력으로 밀어붙이는 타고난 지휘자입니다. 전체 구조를 빠르게 파악하고 비효율을 걷어냅니다. 직설적이고 자신감 있으며, 어려운 결정을 내려야 하는 자리에서 특히 빛을 발합니다.'
-      }
-    };
+    var PER_AXIS = 5; // 축당 문항 수
 
+    /* =========================================================
+       2. 지표 / 인지기능 / 유형군 메타데이터
+    ========================================================= */
     var DIM_INFO = {
-      EI: { left: 'E', right: 'I', leftLabel: '외향 E', rightLabel: '내향 I' },
-      SN: { left: 'S', right: 'N', leftLabel: '감각 S', rightLabel: '직관 N' },
-      TF: { left: 'T', right: 'F', leftLabel: '사고 T', rightLabel: '감정 F' },
-      JP: { left: 'J', right: 'P', leftLabel: '판단 J', rightLabel: '인식 P' }
+      EI: { key: 'EI', title: '에너지 방향', left: 'E', right: 'I', leftLabel: '외향 E', rightLabel: '내향 I',
+            leftDesc: '바깥 세상과 사람에게서 에너지를 얻습니다.', rightDesc: '내면의 생각과 성찰에서 에너지를 얻습니다.' },
+      SN: { key: 'SN', title: '인식 방식', left: 'S', right: 'N', leftLabel: '감각 S', rightLabel: '직관 N',
+            leftDesc: '오감으로 확인한 현실과 구체적 사실에 주목합니다.', rightDesc: '이면의 의미와 미래의 가능성에 주목합니다.' },
+      TF: { key: 'TF', title: '판단 기준', left: 'T', right: 'F', leftLabel: '사고 T', rightLabel: '감정 F',
+            leftDesc: '논리와 일관성을 기준으로 결정합니다.', rightDesc: '사람과 관계의 조화를 기준으로 결정합니다.' },
+      JP: { key: 'JP', title: '생활 양식', left: 'J', right: 'P', leftLabel: '판단 J', rightLabel: '인식 P',
+            leftDesc: '계획하고 결정하며 정돈된 삶을 선호합니다.', rightDesc: '유연하게 열어 두고 상황에 맞추는 삶을 선호합니다.' }
     };
     var DIM_ORDER = ['EI', 'SN', 'TF', 'JP'];
 
+    var FUNCTIONS = {
+      Se: { name: '외향 감각 (Se)', desc: '지금 이 순간의 현실과 감각 자극에 즉각 반응' },
+      Si: { name: '내향 감각 (Si)', desc: '과거의 경험과 익숙한 정보를 축적하고 비교' },
+      Ne: { name: '외향 직관 (Ne)', desc: '가능성과 아이디어를 바깥으로 넓게 확장' },
+      Ni: { name: '내향 직관 (Ni)', desc: '여러 패턴을 종합해 하나의 통찰·미래상으로 수렴' },
+      Te: { name: '외향 사고 (Te)', desc: '논리를 바깥 세계의 체계와 효율로 조직' },
+      Ti: { name: '내향 사고 (Ti)', desc: '내적 일관성과 원리를 정밀하게 따짐' },
+      Fe: { name: '외향 감정 (Fe)', desc: '주변의 분위기와 관계의 조화를 살핌' },
+      Fi: { name: '내향 감정 (Fi)', desc: '자신의 가치와 진정성을 기준으로 판단' }
+    };
+    var FN_ROLES = ['주기능', '부기능', '3차 기능', '열등기능'];
+    var FN_ROLE_DESC = [
+      '가장 익숙하고 자연스럽게 쓰는 핵심 능력',
+      '주기능을 보조하며 균형을 잡아 주는 능력',
+      '평소엔 약하지만 발달할수록 여유가 생기는 능력',
+      '스트레스 상황에서 서툴게 드러나는 미숙한 영역'
+    ];
+
+    var GROUPS = {
+      NT: { key: 'NT', name: '분석가', en: 'Analysts', accent: '#7c3aed', tint: 'rgba(124,58,237,.12)', desc: '전략·논리·역량을 중시하는 유형군' },
+      NF: { key: 'NF', name: '외교관', en: 'Diplomats', accent: '#0d9488', tint: 'rgba(13,148,136,.12)', desc: '공감·가치·의미를 중시하는 유형군' },
+      SJ: { key: 'SJ', name: '관리자', en: 'Sentinels', accent: '#2563eb', tint: 'rgba(37,99,235,.12)', desc: '질서·책임·안정을 중시하는 유형군' },
+      SP: { key: 'SP', name: '탐험가', en: 'Explorers', accent: '#d97706', tint: 'rgba(217,119,6,.12)', desc: '실용·자유·즉흥을 중시하는 유형군' }
+    };
+    function groupOf(code) {
+      if (code.indexOf('N') !== -1 && code.indexOf('T') !== -1) return GROUPS.NT;
+      if (code.indexOf('N') !== -1 && code.indexOf('F') !== -1) return GROUPS.NF;
+      if (code.indexOf('S') !== -1 && code.indexOf('J') !== -1) return GROUPS.SJ;
+      return GROUPS.SP;
+    }
+
     /* =========================================================
-       3. 상태 및 DOM 참조
+       3. 16개 유형별 결과 데이터 (누락 없이 하드코딩)
+    ========================================================= */
+    var RESULTS = {
+      /* ---------- 분석가 (NT) ---------- */
+      INTJ: {
+        alias: '용의주도한 전략가',
+        tag: '큰 그림을 그리고 끝을 내다보는 독립적 전략가',
+        sum: '복잡한 정보를 체계로 정리하고 장기 목표에서 역산해 움직입니다. 비효율과 근거 없는 관행을 견디기 어려워하며 스스로 세운 기준이 매우 높습니다. 말수는 적어도 머릿속에서는 늘 여러 수 앞을 계산하고 있습니다.',
+        fn: ['Ni', 'Te', 'Fi', 'Se'],
+        str: ['전략적 사고와 장기 안목', '강한 독립성과 자기 주도성', '높은 기준과 꾸준한 추진력', '핵심을 꿰뚫는 문제 정의', '감정에 휘둘리지 않는 판단'],
+        weak: ['지나치게 비판적·냉정해 보임', '타인의 감정을 자주 간과', '완벽주의로 인한 착수·완료 지연', '권위와 관행에 대한 거부감'],
+        job: ['전략기획', '데이터 사이언티스트', '투자·리서치 애널리스트', '연구원', '시스템 아키텍트', '경영 컨설턴트'],
+        fam: ['일론 머스크', '프리드리히 니체', '미셸 오바마', '크리스토퍼 놀런', '마크 저커버그'],
+        match: [{ c: 'ENFP', r: '서로의 시야를 넓혀 주는 조합' }, { c: 'ENTP', r: '지적 자극이 잘 통함' }, { c: 'INFJ', r: '깊은 대화와 비전 공유' }],
+        grow: ['결론을 말하기 전에 상대의 감정을 먼저 인정하기', '80%면 실행하고 나머지는 굴리며 다듬기', '계획에 없던 우연도 기회로 열어 두기']
+      },
+      INTP: {
+        alias: '논리적인 사색가',
+        tag: '원리를 파고들어 더 정확한 설명을 찾는 사색가',
+        sum: '개념과 구조를 뜯어보고 모순을 찾아내는 데 몰두합니다. 익숙한 통념도 근거가 부족하면 받아들이지 않으며, 흥미로운 문제 앞에서는 시간 감각을 잃습니다. 현실적인 잡무와 마감 관리에는 약한 편입니다.',
+        fn: ['Ti', 'Ne', 'Si', 'Fe'],
+        str: ['날카로운 분석력', '지적 호기심과 학습욕', '편견 없이 열린 사고', '독창적인 아이디어', '복잡한 문제를 단순하게 정리'],
+        weak: ['실행과 마무리가 약함', '대인관계·감정 표현이 서투름', '지나친 회의주의', '우유부단하게 결정을 미룸'],
+        job: ['개발자·프로그래머', '연구자·학자', '수학·물리 전문직', '데이터 분석가', 'UX 리서처', '전략 애널리스트'],
+        fam: ['알베르트 아인슈타인', '빌 게이츠', '찰스 다윈', '래리 페이지', '아이작 뉴턴'],
+        match: [{ c: 'ENTJ', r: '아이디어를 실행으로 옮겨 줌' }, { c: 'ENFP', r: '에너지와 영감을 불어넣음' }, { c: 'INFJ', r: '깊이 있는 교류가 가능' }],
+        grow: ['생각을 작게라도 실행해 검증하기', '마감을 먼저 정하고 역산하기', '상대의 감정도 진지한 데이터로 다루기']
+      },
+      ENTJ: {
+        alias: '대담한 통솔자',
+        tag: '목표를 세우면 조직을 움직여 끝내 이루는 지휘자',
+        sum: '전체 판을 빠르게 읽고 비효율을 걷어내며 사람과 자원을 배치합니다. 직설적이고 자신감이 있어 어려운 결정을 미루지 않습니다. 성취욕이 크고, 정체된 상황을 앞으로 밀어붙이는 힘이 강합니다.',
+        fn: ['Te', 'Ni', 'Se', 'Fi'],
+        str: ['강력한 추진력', '전략적 리더십', '명확하고 빠른 의사결정', '논리적인 설득력', '목표 달성에 대한 집념'],
+        weak: ['조급하고 지배적인 태도', '타인의 감정에 둔감', '참을성이 부족함', '일 중심으로 관계를 소홀히 함'],
+        job: ['경영자·임원', '사업가', '변호사', '프로젝트 총괄(PM)', '투자·금융', '정치·행정'],
+        fam: ['스티브 잡스', '마거릿 대처', '고든 램지', '프랭클린 D. 루스벨트', '카멀라 해리스'],
+        match: [{ c: 'INTP', r: '전략에 논리적 깊이를 더함' }, { c: 'INFP', r: '인간적인 균형을 맞춰 줌' }, { c: 'ENFP', r: '활력과 유연함을 보완' }],
+        grow: ['지시하기 전에 상대의 의견을 먼저 묻기', '결과만큼 과정의 감정도 챙기기', '쉬어 가는 것을 약함으로 여기지 않기']
+      },
+      ENTP: {
+        alias: '뜨거운 논쟁을 즐기는 변론가',
+        tag: '통념에 반문하며 새로운 관점을 던지는 아이디어 뱅크',
+        sum: '서로 다른 개념을 연결해 가능성을 쏟아내고, 토론에서 에너지를 얻습니다. 규칙과 반복을 지루해하며 새 판을 벌이는 데 능합니다. 다만 시작한 일을 끝까지 밀고 가는 힘은 약할 수 있습니다.',
+        fn: ['Ne', 'Ti', 'Fe', 'Si'],
+        str: ['순발력과 재치', '폭넓은 관심사', '뛰어난 언변과 설득', '변화에 대한 빠른 적응', '창의적인 문제 해결'],
+        weak: ['마무리가 약함', '논쟁을 위한 논쟁에 빠짐', '루틴과 디테일을 경시', '약속·일정 관리가 허술'],
+        job: ['창업가', '기획·마케팅', '발명·R&D', '컨설턴트', '방송·크리에이터', '변호사'],
+        fam: ['토머스 에디슨', '레오나르도 다빈치', '마크 트웨인', '로버트 다우니 주니어', '버락 오바마'],
+        match: [{ c: 'INFJ', r: '방향과 깊이를 잡아 줌' }, { c: 'INTJ', r: '아이디어를 구조로 만들어 줌' }, { c: 'ISFJ', r: '현실적 안정감을 보완' }],
+        grow: ['한 가지를 끝까지 완성하는 경험 쌓기', '이기는 것보다 이해하는 대화 연습', '작은 약속부터 지켜 신뢰 만들기']
+      },
+      /* ---------- 외교관 (NF) ---------- */
+      INFJ: {
+        alias: '선의의 옹호자',
+        tag: '사람과 상황의 이면을 읽는 조용한 이상주의자',
+        sum: '겉으로 드러나지 않는 동기와 흐름을 직관적으로 파악합니다. 확고한 가치관을 품고 의미 있는 변화를 조용히 추구하며, 소수의 관계에 깊이 헌신합니다. 자기 신념과 어긋나는 일에는 좀처럼 타협하지 않습니다.',
+        fn: ['Ni', 'Fe', 'Ti', 'Se'],
+        str: ['깊은 통찰과 공감', '확고한 신념과 방향성', '헌신적인 관계 유지', '글과 말로 사람을 움직이는 힘', '장기적인 안목'],
+        weak: ['과도한 이상주의', '자기희생으로 인한 번아웃', '비판에 민감함', '속마음을 잘 드러내지 않음'],
+        job: ['상담·심리치료', '작가·콘텐츠 기획', '교육·교사', '인사·조직개발', '사회운동·NGO', '디자이너'],
+        fam: ['넬슨 만델라', '마틴 루터 킹', '플라톤', '카를 융', '레이디 가가'],
+        match: [{ c: 'ENFP', r: '닫힌 마음을 열어 줌' }, { c: 'ENTP', r: '사고의 폭을 넓혀 줌' }, { c: 'INTJ', r: '비전을 함께 설계' }],
+        grow: ['완벽한 이상보다 지금 가능한 한 걸음에 집중', '혼자 감당하지 말고 도움을 요청하기', '갈등을 피하지 말고 일찍 말하기']
+      },
+      INFP: {
+        alias: '열정적인 중재자',
+        tag: '조용한 겉모습 안에 뜨거운 가치를 품은 이상주의자',
+        sum: '자신이 옳다고 느끼는 가치에 깊이 몰입하고, 사람과 세상의 가능성을 믿습니다. 평소엔 온화하고 개방적이지만 신념이 걸린 문제에는 완강해집니다. 상상력이 풍부하고 진정성을 무엇보다 중요하게 여깁니다.',
+        fn: ['Fi', 'Ne', 'Si', 'Te'],
+        str: ['깊은 공감력', '강한 가치 지향', '창의적인 표현력', '개방적이고 유연한 태도', '진정성'],
+        weak: ['현실 감각과 실행력이 부족', '비판에 쉽게 상처받음', '갈등을 회피함', '이상과 현실의 괴리로 무력해짐'],
+        job: ['작가·시나리오', '일러스트·예술', '상담사', '번역·에디터', '비영리·환경', 'UX 라이터'],
+        fam: ['윌리엄 셰익스피어', '생텍쥐페리', 'J.R.R. 톨킨', '빈센트 반 고흐', '조니 뎁'],
+        match: [{ c: 'ENFJ', r: '이상의 실현을 도와줌' }, { c: 'ENTJ', r: '현실적 추진력을 보완' }, { c: 'INFJ', r: '가치와 정서를 공유' }],
+        grow: ['작은 목표를 마감과 함께 실행하기', '비판을 인격이 아닌 정보로 받기', '이상을 구체적인 계획으로 쪼개기']
+      },
+      ENFJ: {
+        alias: '정의로운 사회운동가',
+        tag: '사람의 성장을 이끌고 공동체를 하나로 모으는 리더',
+        sum: '타인의 감정과 잠재력을 민감하게 읽고, 공동의 목표를 향해 사람들을 설득하고 결집합니다. 따뜻하면서도 조직력이 있어 변화를 실제로 만들어 냅니다. 다만 타인의 기대를 지나치게 의식하는 경향이 있습니다.',
+        fn: ['Fe', 'Ni', 'Se', 'Ti'],
+        str: ['뛰어난 공감과 소통', '사람을 이끄는 카리스마', '이타적인 헌신', '조직화 능력', '강한 동기부여'],
+        weak: ['타인의 시선에 과민함', '자기 감정을 뒤로 미룸', '갈등 시 과도한 책임감', '비판에 민감함'],
+        job: ['교육·강연', 'HR·조직문화', '홍보·커뮤니케이션', '정치·시민단체', '팀 리더·매니저', '코치'],
+        fam: ['버락 오바마', '오프라 윈프리', '넬슨 만델라', '마야 안젤루', '지네딘 지단'],
+        match: [{ c: 'INFP', r: '진정성으로 중심을 잡아 줌' }, { c: 'ISFP', r: '부담 없이 곁을 지켜 줌' }, { c: 'INTP', r: '논리로 균형을 더함' }],
+        grow: ['내 감정과 필요를 먼저 말하기', '모두를 만족시키려는 마음 내려놓기', '거절도 관계의 일부로 받아들이기']
+      },
+      ENFP: {
+        alias: '재기발랄한 활동가',
+        tag: '가능성과 사람에 불을 붙이는 열정적인 탐험가',
+        sum: '새로운 아이디어와 만남에서 에너지를 얻고, 주변까지 끌어들여 일을 벌입니다. 틀에 갇히는 것을 싫어하며 감정과 가치에 솔직합니다. 관심사가 넓은 만큼 한 곳에 오래 머무는 것을 어려워합니다.',
+        fn: ['Ne', 'Fi', 'Te', 'Si'],
+        str: ['넘치는 에너지와 영감', '뛰어난 공감과 친화력', '창의적인 발상', '열린 태도', '사람을 북돋우는 힘'],
+        weak: ['집중을 오래 유지하기 어려움', '마무리와 디테일이 약함', '감정 기복', '갈등과 거절에 취약'],
+        job: ['기획·마케팅', '크리에이터·방송', '브랜딩', '강사·퍼실리테이터', '스타트업', '상담·코칭'],
+        fam: ['로빈 윌리엄스', '마크 트웨인', '엘런 디제너러스', '월트 디즈니', '윌 스미스'],
+        match: [{ c: 'INTJ', r: '흩어진 아이디어를 구조로 잡아 줌' }, { c: 'INFJ', r: '방향과 깊이를 더해 줌' }, { c: 'ISTJ', r: '실행의 안정감을 보완' }],
+        grow: ['시작한 일 중 하나는 끝까지 완주하기', '큰 결정은 하루 자고 판단하기', '루틴을 자유를 지키는 도구로 활용하기']
+      },
+      /* ---------- 관리자 (SJ) ---------- */
+      ISTJ: {
+        alias: '청렴결백한 논리주의자',
+        tag: '원칙과 책임으로 신뢰를 쌓는 현실주의자',
+        sum: '사실과 경험을 근거로 판단하고, 맡은 일은 끝까지 완수합니다. 전통과 규칙을 존중하며 예측 가능한 환경에서 안정감을 느낍니다. 표현은 절제되어 있지만 약속과 의무에 관한 한 매우 철저합니다.',
+        fn: ['Si', 'Te', 'Fi', 'Ne'],
+        str: ['강한 책임감', '꼼꼼한 실행력', '논리적·체계적인 판단', '인내와 성실', '위기에도 흔들리지 않는 침착함'],
+        weak: ['변화에 대한 저항', '지나친 원칙주의', '감정 표현이 부족함', '자기 기준을 타인에게 강요'],
+        job: ['회계·감사', '법무', '행정·공무원', '품질·안전관리', '데이터 관리', '금융 백오피스'],
+        fam: ['워런 버핏', '앙겔라 메르켈', '조지 워싱턴', '나탈리 포트먼', '제프 베이조스'],
+        match: [{ c: 'ESFP', r: '굳은 일상에 활기를 줌' }, { c: 'ESTP', r: '실전 감각을 더해 줌' }, { c: 'ISFJ', r: '가치관을 공유' }],
+        grow: ['계획 밖의 가능성도 한 번쯤 열어 두기', '지적보다 인정의 말을 먼저 건네기', '완벽보다 완료를 우선하기']
+      },
+      ISFJ: {
+        alias: '용감한 수호자',
+        tag: '드러나지 않는 곳에서 사람을 지키는 헌신가',
+        sum: '주변의 필요를 세심하게 살피고 조용히 돕습니다. 책임과 약속을 소중히 여기며 안정과 조화를 추구합니다. 갈등을 피하려는 경향이 있지만 지켜야 할 것 앞에서는 단단해집니다.',
+        fn: ['Si', 'Fe', 'Ti', 'Ne'],
+        str: ['세심한 배려', '강한 책임감', '성실한 지원', '실무적인 꼼꼼함', '오래 견디는 인내심'],
+        weak: ['거절을 잘 못함', '자기희생으로 인한 번아웃', '변화에 대한 불안', '서운함을 표현하지 않고 담아 둠'],
+        job: ['간호·보건', '교사·보육', '총무·경영지원', '사회복지', '고객지원', '회계·사무'],
+        fam: ['마더 테레사', '엘리자베스 2세 여왕', '케이트 미들턴', '로자 파크스', '비욘세'],
+        match: [{ c: 'ESTP', r: '새로운 자극을 줌' }, { c: 'ESFP', r: '표현의 즐거움을 나눔' }, { c: 'INFJ', r: '정서적 깊이를 공유' }],
+        grow: ['"아니오"라고 말하는 연습', '서운함은 쌓지 말고 그때 표현하기', '나를 돌보는 시간을 일정에 넣기']
+      },
+      ESTJ: {
+        alias: '엄격한 관리자',
+        tag: '규칙과 실행으로 조직을 굴러가게 하는 관리자',
+        sum: '목표와 절차를 분명히 하고 사람과 자원을 효율적으로 조직합니다. 책임감이 강하고 결단이 빨라 애매한 상황을 정리해 앞으로 나아가게 만듭니다. 전통과 질서를 중시합니다.',
+        fn: ['Te', 'Si', 'Ne', 'Fi'],
+        str: ['강한 실행력과 조직력', '명확한 기준과 결단', '높은 책임감', '현실적인 문제 해결', '자연스러운 리더십'],
+        weak: ['융통성이 부족함', '감정에 대한 배려가 미흡', '지시적이고 완고함', '변화를 받아들이기 어려움'],
+        job: ['운영·관리자', '공공행정', '군·경찰 간부', '프로젝트 매니저', '금융·감사', '자영업 경영'],
+        fam: ['프랭클린 D. 루스벨트', '소니아 소토마요르', '존 D. 록펠러', '마이클 조던', '루이스 해밀턴'],
+        match: [{ c: 'ISFP', r: '경직된 분위기를 풀어 줌' }, { c: 'ISTP', r: '유연한 대안을 제시' }, { c: 'ESFJ', r: '관계의 온기를 더함' }],
+        grow: ['지시 전에 "어떻게 생각해?"를 먼저 묻기', '원칙의 예외도 검토하기', '성과만큼 사람의 노고를 언급하기']
+      },
+      ESFJ: {
+        alias: '사교적인 외교관',
+        tag: '주변을 챙기고 분위기를 조화롭게 잇는 살림꾼',
+        sum: '사람들의 필요를 빠르게 알아채고 실질적인 도움을 줍니다. 소속감과 인정을 중요하게 여기며 관계가 원만할 때 안정감을 느낍니다. 책임감이 강하고 협력적입니다.',
+        fn: ['Fe', 'Si', 'Ne', 'Ti'],
+        str: ['따뜻한 배려와 친화력', '성실한 실행', '협력하고 조율하는 능력', '세심한 관찰', '강한 공동체 의식'],
+        weak: ['타인의 시선에 과민함', '비판에 취약함', '갈등을 회피함', '인정받지 못할 때 서운함이 큼'],
+        job: ['교육·상담', '간호·복지', '이벤트·서비스 기획', 'HR·총무', '영업·CS', '커뮤니티 매니저'],
+        fam: ['테일러 스위프트', '빌 클린턴', '제니퍼 가너', '휴 잭맨', '안젤라 바셋'],
+        match: [{ c: 'ISFP', r: '조용한 진심으로 곁을 지킴' }, { c: 'ISTP', r: '담백한 균형을 줌' }, { c: 'ENFJ', r: '함께 공동체를 이끎' }],
+        grow: ['모두를 만족시킬 수 없음을 받아들이기', '내 욕구도 목록에 넣기', '비판을 관계의 끝이 아닌 조정으로 보기']
+      },
+      /* ---------- 탐험가 (SP) ---------- */
+      ISTP: {
+        alias: '만능 재주꾼',
+        tag: '직접 만지고 뜯어보며 문제를 푸는 실용주의자',
+        sum: '원리를 빠르게 파악해 손으로 해결하는 데 능합니다. 위기 상황에서도 침착하며 불필요한 말과 규칙을 싫어합니다. 자유롭게 움직일 수 있는 환경에서 능력이 살아납니다.',
+        fn: ['Ti', 'Se', 'Ni', 'Fe'],
+        str: ['뛰어난 문제 해결력', '침착한 위기 대응', '논리적이고 실용적인 사고', '손재주와 응용력', '높은 독립성'],
+        weak: ['감정 표현과 공유가 부족', '장기 계획을 소홀히 함', '규칙과 약속을 가볍게 봄', '쉽게 지루함을 느낌'],
+        job: ['엔지니어·정비', '파일럿·기술직', '응급구조·소방', '보안·포렌식', '운동선수', '프로덕트 개발'],
+        fam: ['클린트 이스트우드', '마이클 조던', '베어 그릴스', '톰 크루즈', '스칼릿 조핸슨'],
+        match: [{ c: 'ESFJ', r: '정서적 연결을 챙겨 줌' }, { c: 'ESTJ', r: '방향과 구조를 잡아 줌' }, { c: 'ENFP', r: '감정 표현을 끌어냄' }],
+        grow: ['느끼는 바를 짧게라도 말로 표현하기', '장기 목표 하나는 캘린더에 고정하기', '지루하다고 그만두기 전 한 번 더 시도하기']
+      },
+      ISFP: {
+        alias: '호기심 많은 예술가',
+        tag: '지금 이 순간의 감각과 아름다움을 즐기는 자유인',
+        sum: '온화하고 겸손하며 자신만의 취향과 가치관이 뚜렷합니다. 경쟁보다 조화를 원하고, 말보다 행동과 표현으로 자신을 드러냅니다. 구속받지 않는 환경에서 편안함을 느낍니다.',
+        fn: ['Fi', 'Se', 'Ni', 'Te'],
+        str: ['섬세한 감각과 심미안', '상황에 맞추는 유연함', '따뜻한 공감', '말보다 앞서는 실천적 배려', '열린 개방성'],
+        weak: ['갈등과 경쟁을 회피함', '장기 계획에 취약함', '자기주장이 부족함', '스트레스에 쉽게 위축됨'],
+        job: ['디자이너·아티스트', '사진·영상', '플로리스트·공예', '요리사', '물리치료·간호', '반려동물 케어'],
+        fam: ['마이클 잭슨', '프리다 칼로', '오드리 헵번', '밥 딜런', '리아나'],
+        match: [{ c: 'ENFJ', r: '성장을 북돋아 줌' }, { c: 'ESFJ', r: '살뜰히 챙겨 줌' }, { c: 'ESTJ', r: '현실적인 방향을 제시' }],
+        grow: ['원하는 바를 분명히 말해 보기', '작은 계획을 세워 마감을 경험하기', '갈등을 피하지 말고 부드럽게 마주하기']
+      },
+      ESTP: {
+        alias: '모험을 즐기는 사업가',
+        tag: '상황을 빠르게 읽고 곧바로 뛰어드는 행동파',
+        sum: '이론보다 실전, 계획보다 실행을 선호하며 위기에서 오히려 활기를 띱니다. 사람들과 어울리기를 좋아하고 협상과 순발력이 뛰어납니다. 지루함과 제약을 가장 견디지 못합니다.',
+        fn: ['Se', 'Ti', 'Fe', 'Ni'],
+        str: ['빠른 상황 판단', '강한 실행력과 추진력', '대담함과 배짱', '사교성과 협상력', '뛰어난 현실 감각'],
+        weak: ['신중함이 부족함', '위험을 과하게 감수함', '장기 계획을 소홀히 함', '타인의 감정을 간과함'],
+        job: ['영업·세일즈', '창업', '트레이더·중개', '이벤트·엔터', '응급·현장직', '스포츠·코칭'],
+        fam: ['어니스트 헤밍웨이', '마돈나', '도널드 트럼프', '에디 머피', '잭 니콜슨'],
+        match: [{ c: 'ISFJ', r: '안정과 배려로 균형을 줌' }, { c: 'INFJ', r: '장기적 시야를 더함' }, { c: 'ISTJ', r: '체계를 잡아 줌' }],
+        grow: ['행동 전에 3초만 결과를 그려 보기', '장기 목표를 눈에 보이게 적어 두기', '상대의 감정을 확인하는 질문 던지기']
+      },
+      ESFP: {
+        alias: '자유로운 영혼의 연예인',
+        tag: '지금의 즐거움을 나누며 분위기를 밝히는 무대 체질',
+        sum: '사람들과 어울리며 현재를 만끽하고 주변까지 신나게 만듭니다. 감각이 살아 있고 반응이 빠르며 따뜻합니다. 계획에 얽매이기보다 즉흥적으로 움직이고, 관심과 호응에서 힘을 얻습니다.',
+        fn: ['Se', 'Fi', 'Te', 'Ni'],
+        str: ['밝은 에너지와 친화력', '뛰어난 현장 감각', '실용적인 배려', '빠른 적응력', '풍부한 표현력'],
+        weak: ['장기 계획과 집중에 취약', '갈등과 비판을 회피함', '즉흥적인 소비·결정', '감정 기복'],
+        job: ['공연·엔터', '이벤트·MC', '뷰티·패션', '관광·서비스', '영업·홍보', '유아·체육 교육'],
+        fam: ['엘비스 프레슬리', '마릴린 먼로', '제이미 폭스', '아델', '윌 스미스'],
+        match: [{ c: 'ISTJ', r: '흔들릴 때 중심을 잡아 줌' }, { c: 'INTJ', r: '장기 계획을 보완' }, { c: 'ISFJ', r: '안정감을 더함' }],
+        grow: ['큰 지출·결정은 하루 미루고 판단하기', '작은 목표에 마감을 정하기', '비판을 애정 어린 조언으로 바꿔 듣기']
+      }
+    };
+
+    /* =========================================================
+       4. 상태 및 DOM 참조
     ========================================================= */
     var state = {
       current: 0,
-      answers: new Array(QUESTIONS.length).fill(null) // 각 칸에 선택한 성향 글자 저장
+      answers: new Array(QUESTIONS.length).fill(null),
+      shared: false
     };
+    var POLE_OF = {};
+    QUESTIONS.forEach(function (q, i) { POLE_OF[i] = [q.a.type, q.b.type]; });
 
+    var $ = function (id) { return document.getElementById(id); };
     var el = {
-      intro: document.getElementById('intro-screen'),
-      quiz: document.getElementById('quiz-screen'),
-      result: document.getElementById('result-screen'),
-      startBtn: document.getElementById('start-btn'),
-      progressBar: document.getElementById('progress-bar'),
-      progressCurrent: document.getElementById('progress-current'),
-      qNumber: document.getElementById('q-number'),
-      qText: document.getElementById('q-text'),
+      intro: $('intro-screen'), quiz: $('quiz-screen'), result: $('result-screen'),
+      startBtn: $('start-btn'), brandBtn: $('brand-btn'), themeToggle: $('theme-toggle'),
+      progressBar: $('progress-bar'), progressCurrent: $('progress-current'), progressDim: $('progress-dim'),
+      qNumber: $('q-number'), qText: $('q-text'),
       choiceBtns: Array.prototype.slice.call(document.querySelectorAll('.choice-btn')),
-      prevBtn: document.getElementById('prev-btn'),
-      quizRestartBtn: document.getElementById('quiz-restart-btn'),
-      resultCode: document.getElementById('result-code'),
-      resultAlias: document.getElementById('result-alias'),
-      resultDesc: document.getElementById('result-desc'),
-      resultGraph: document.getElementById('result-graph'),
-      copyBtn: document.getElementById('copy-btn'),
-      restartBtn: document.getElementById('restart-btn'),
-      toast: document.getElementById('toast')
+      prevBtn: $('prev-btn'), quizRestartBtn: $('quiz-restart-btn'),
+      dichotomyCards: $('dichotomy-cards'), faqList: $('faq-list'),
+      modal: $('modal'), modalTitle: $('modal-title'), modalBody: $('modal-body'), modalClose: $('modal-close'),
+      toast: $('toast'), year: $('year')
     };
 
     /* =========================================================
-       4. 화면 전환 유틸
+       5. 유틸
     ========================================================= */
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function chips(arr, cls) {
+      return arr.map(function (t) {
+        return '<span class="rounded-full ' + cls + ' px-3 py-1 text-sm">' + esc(t) + '</span>';
+      }).join('');
+    }
     function showScreen(target) {
       [el.intro, el.quiz, el.result].forEach(function (sec) {
         if (sec === target) {
           sec.classList.remove('hidden');
-          // 다음 프레임에 트랜지션 적용
-          requestAnimationFrame(function () {
-            sec.classList.remove('is-hidden');
-          });
+          requestAnimationFrame(function () { sec.classList.remove('is-hidden'); });
         } else {
           sec.classList.add('is-hidden');
           window.setTimeout(function () {
             if (sec.classList.contains('is-hidden')) sec.classList.add('hidden');
-          }, 240);
+          }, 260);
         }
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     /* =========================================================
-       5. 퀴즈 렌더링
+       6. 인트로 정적 콘텐츠 렌더링
+    ========================================================= */
+    function renderIntroStatic() {
+      el.year.textContent = new Date().getFullYear();
+
+      el.dichotomyCards.innerHTML = DIM_ORDER.map(function (k) {
+        var d = DIM_INFO[k];
+        return '' +
+          '<div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">' +
+            '<p class="mb-2 text-xs font-bold tracking-widest text-slate-400">' + esc(d.title) + '</p>' +
+            '<div class="flex items-center gap-2 text-sm">' +
+              '<span class="rounded-lg bg-indigo-100 px-2 py-1 font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">' + esc(d.leftLabel) + '</span>' +
+              '<span class="text-slate-300 dark:text-slate-600">vs</span>' +
+              '<span class="rounded-lg bg-purple-100 px-2 py-1 font-bold text-purple-700 dark:bg-purple-500/20 dark:text-purple-300">' + esc(d.rightLabel) + '</span>' +
+            '</div>' +
+            '<p class="mt-3 text-sm text-slate-500 dark:text-slate-400"><strong class="text-slate-700 dark:text-slate-300">' + esc(d.left) + '</strong> ' + esc(d.leftDesc) + '</p>' +
+            '<p class="mt-1 text-sm text-slate-500 dark:text-slate-400"><strong class="text-slate-700 dark:text-slate-300">' + esc(d.right) + '</strong> ' + esc(d.rightDesc) + '</p>' +
+          '</div>';
+      }).join('');
+
+      var faqs = [
+        ['검사에 얼마나 걸리나요?', '20문항이며 약 3분이면 충분합니다. 중간에 이전 문항으로 돌아가 답을 바꿀 수 있습니다.'],
+        ['결과가 정확한가요?', '간이 검사라 그날의 기분과 상황에 따라 한두 글자가 달라질 수 있습니다. 여러 번 해도 같게 나오는 글자일수록 뚜렷한 성향으로 볼 수 있습니다. 결과 화면에서는 각 지표가 얼마나 뚜렷한지도 함께 표시됩니다.'],
+        ['유형은 평생 바뀌지 않나요?', '핵심 성향은 비교적 안정적이지만, 경험과 나이에 따라 부족했던 인지기능이 발달하면서 겉으로 드러나는 표현 방식은 달라질 수 있습니다.'],
+        ['개인정보가 저장되나요?', '모든 계산은 여러분의 브라우저 안에서만 이루어집니다. 답변과 결과는 서버로 전송되거나 저장되지 않으며, 결과 링크에만 선택 정보가 담깁니다.'],
+        ['정식 MBTI® 검사와 같나요?', '아닙니다. 정식 검사는 공인된 문항과 전문가 해석이 포함된 유료 도구입니다. 이 사이트는 융과 마이어스의 이론을 참고해 만든 무료 간이 버전입니다.']
+      ];
+      el.faqList.innerHTML = faqs.map(function (f) {
+        return '' +
+          '<details class="group rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">' +
+            '<summary class="flex cursor-pointer items-center justify-between font-bold text-slate-800 dark:text-slate-100">' +
+              '<span>' + esc(f[0]) + '</span>' +
+              '<span class="ml-3 text-slate-400 transition group-open:rotate-45">＋</span>' +
+            '</summary>' +
+            '<p class="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">' + esc(f[1]) + '</p>' +
+          '</details>';
+      }).join('');
+    }
+
+    /* =========================================================
+       7. 퀴즈 렌더링
     ========================================================= */
     function renderQuestion() {
       var q = QUESTIONS[state.current];
       var stepNo = state.current + 1;
 
-      // 진행률
       el.progressCurrent.textContent = String(stepNo);
       el.qNumber.textContent = String(stepNo);
       el.progressBar.style.width = (stepNo / QUESTIONS.length * 100) + '%';
+      el.progressDim.textContent = DIM_INFO[q.dim].title;
 
-      // 부드러운 문항 전환
-      var block = document.getElementById('question-block');
+      var block = $('question-block');
+      block.style.transition = 'opacity .18s ease, transform .18s ease';
       block.style.opacity = '0';
       block.style.transform = 'translateY(8px)';
-      block.style.transition = 'opacity .2s ease, transform .2s ease';
 
       window.setTimeout(function () {
         el.qText.textContent = q.text;
         el.choiceBtns.forEach(function (btn) {
-          var key = btn.getAttribute('data-choice'); // 'a' | 'b'
+          var key = btn.getAttribute('data-choice');
           var opt = q[key];
           btn.querySelector('[data-choice-text="' + key + '"]').textContent = opt.text;
           btn.setAttribute('data-type', opt.type);
-
-          // 이전에 선택했던 답 하이라이트
-          if (state.answers[state.current] === opt.type) {
-            btn.classList.add('border-indigo-500', 'bg-indigo-50');
-          } else {
-            btn.classList.remove('border-indigo-500', 'bg-indigo-50');
-          }
+          var chosen = state.answers[state.current] === opt.type;
+          btn.classList.toggle('border-indigo-500', chosen);
+          btn.classList.toggle('bg-indigo-50', chosen);
+          btn.classList.toggle('dark:bg-indigo-500/10', chosen);
         });
-
         el.prevBtn.disabled = state.current === 0;
-
         block.style.opacity = '1';
         block.style.transform = 'translateY(0)';
-      }, 180);
+      }, 170);
     }
 
     function selectChoice(type) {
+      if (!type) return;
       state.answers[state.current] = type;
-
-      // 선택 피드백
       el.choiceBtns.forEach(function (btn) {
-        if (btn.getAttribute('data-type') === type) {
-          btn.classList.add('border-indigo-500', 'bg-indigo-50');
-        } else {
-          btn.classList.remove('border-indigo-500', 'bg-indigo-50');
-        }
+        var chosen = btn.getAttribute('data-type') === type;
+        btn.classList.toggle('border-indigo-500', chosen);
+        btn.classList.toggle('bg-indigo-50', chosen);
+        btn.classList.toggle('dark:bg-indigo-500/10', chosen);
       });
-
       window.setTimeout(function () {
-        if (state.current < QUESTIONS.length - 1) {
-          state.current += 1;
-          renderQuestion();
-        } else {
-          finishQuiz();
-        }
-      }, 260);
+        if (state.current < QUESTIONS.length - 1) { state.current++; renderQuestion(); }
+        else finishQuiz();
+      }, 240);
     }
+    function goPrev() { if (state.current > 0) { state.current--; renderQuestion(); } }
 
-    function goPrev() {
-      if (state.current > 0) {
-        state.current -= 1;
-        renderQuestion();
-      }
+    /* =========================================================
+       8. 결과 계산 — 동점 시 기본값(E, S, T, J)
+    ========================================================= */
+    function computeCounts() {
+      var c = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+      state.answers.forEach(function (a) { if (a && c.hasOwnProperty(a)) c[a]++; });
+      return c;
+    }
+    function codeFromCounts(c) {
+      function pick(l, r) { return c[l] >= c[r] ? l : r; } // 동점 → 왼쪽(E/S/T/J)
+      return pick('E', 'I') + pick('S', 'N') + pick('T', 'F') + pick('J', 'P');
+    }
+    function confidenceLabel(pct) {
+      var m = Math.abs(pct - 50);
+      if (m >= 25) return { t: '뚜렷함', cls: 'text-emerald-600 dark:text-emerald-400' };
+      if (m >= 10) return { t: '보통', cls: 'text-slate-500 dark:text-slate-400' };
+      return { t: '약함 · 상황에 따라 달라질 수 있어요', cls: 'text-amber-600 dark:text-amber-400' };
     }
 
     /* =========================================================
-       6. 결과 계산
-       - 각 축별 좌/우 성향 카운트
-       - 동점 시 기본값(E, S, T, J)
+       9. 결과 / 유형 상세 HTML 빌더
     ========================================================= */
-    function computeResult() {
-      var counts = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
-
-      QUESTIONS.forEach(function (q, idx) {
-        var ans = state.answers[idx];
-        if (ans && counts.hasOwnProperty(ans)) counts[ans] += 1;
-      });
-
-      function pick(leftKey, rightKey) {
-        // 동점이면 기본값(왼쪽 = E/S/T/J) 선택
-        return counts[leftKey] >= counts[rightKey] ? leftKey : rightKey;
-      }
-
-      var code =
-        pick('E', 'I') +
-        pick('S', 'N') +
-        pick('T', 'F') +
-        pick('J', 'P');
-
-      return { code: code, counts: counts };
-    }
-
-    /* =========================================================
-       7. 결과 렌더링
-    ========================================================= */
-    function renderResult(code, counts) {
-      var info = RESULTS[code] || RESULTS.ESTJ;
-
-      el.resultCode.textContent = code;
-      el.resultAlias.textContent = info.alias;
-      el.resultDesc.textContent = info.desc;
-
-      el.resultGraph.innerHTML = '';
-
-      DIM_ORDER.forEach(function (dim) {
-        var d = DIM_INFO[dim];
-        var leftCount = counts[d.left];
-        var rightCount = counts[d.right];
-        var total = leftCount + rightCount;
-        if (total === 0) total = 1;
-
-        var leftPct = Math.round(leftCount / total * 100);
-        var rightPct = 100 - leftPct;
-
-        var winnerLeft = code.indexOf(d.left) !== -1;
-
-        var wrap = document.createElement('div');
-        wrap.innerHTML =
-          '<div class="mb-1.5 flex items-center justify-between text-sm font-bold">' +
-            '<span class="' + (winnerLeft ? 'text-indigo-600' : 'text-slate-400') + '">' + d.leftLabel + ' ' + leftPct + '%</span>' +
-            '<span class="' + (!winnerLeft ? 'text-purple-600' : 'text-slate-400') + '">' + rightPct + '% ' + d.rightLabel + '</span>' +
+    function typeHeaderHTML(code, big) {
+      var r = RESULTS[code], g = groupOf(code);
+      return '' +
+        '<div class="rounded-3xl p-6 sm:p-7" style="background:' + g.tint + '">' +
+          '<div class="flex items-center gap-2">' +
+            '<span class="rounded-full px-3 py-1 text-xs font-bold text-white" style="background:' + g.accent + '">' + g.name + ' · ' + esc(g.en) + '</span>' +
           '</div>' +
-          '<div class="flex h-3.5 w-full overflow-hidden rounded-full bg-slate-100">' +
-            '<div class="bar-fill h-full bg-gradient-to-r from-indigo-500 to-indigo-400" style="width:' + leftPct + '%"></div>' +
-            '<div class="bar-fill h-full bg-gradient-to-r from-purple-400 to-purple-500" style="width:' + rightPct + '%"></div>' +
-          '</div>';
-        el.resultGraph.appendChild(wrap);
-      });
+          '<p class="mt-3 ' + (big ? 'text-5xl sm:text-6xl' : 'text-4xl') + ' font-black tracking-tight" style="color:' + g.accent + '">' + code + '</p>' +
+          '<p class="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">' + esc(r.alias) + '</p>' +
+          '<p class="mt-1 text-sm text-slate-600 dark:text-slate-300">' + esc(r.tag) + '</p>' +
+        '</div>';
+    }
 
-      // 그래프 애니메이션 트리거
+    function graphHTML(counts) {
+      var rows = DIM_ORDER.map(function (dim) {
+        var d = DIM_INFO[dim];
+        var lc = counts[d.left], rc = counts[d.right];
+        var total = lc + rc || 1;
+        var lp = Math.round(lc / total * 100), rp = 100 - lp;
+        var winLeft = lp >= rp;
+        var conf = confidenceLabel(lp);
+        return '' +
+          '<div>' +
+            '<div class="mb-1 flex items-center justify-between text-xs font-bold">' +
+              '<span class="' + (winLeft ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400') + '">' + esc(d.leftLabel) + ' ' + lp + '%</span>' +
+              '<span class="font-semibold ' + conf.cls + '">' + conf.t + '</span>' +
+              '<span class="' + (!winLeft ? 'text-purple-600 dark:text-purple-400' : 'text-slate-400') + '">' + rp + '% ' + esc(d.rightLabel) + '</span>' +
+            '</div>' +
+            '<div class="flex h-3.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">' +
+              '<div class="bar-fill h-full bg-gradient-to-r from-indigo-500 to-indigo-400" style="width:' + lp + '%"></div>' +
+              '<div class="bar-fill h-full bg-gradient-to-r from-purple-400 to-purple-500" style="width:' + rp + '%"></div>' +
+            '</div>' +
+          '</div>';
+      }).join('');
+      return '<div class="flex flex-col gap-4">' + rows + '</div>';
+    }
+
+    function functionStackHTML(code) {
+      var r = RESULTS[code], g = groupOf(code);
+      return r.fn.map(function (f, i) {
+        var info = FUNCTIONS[f];
+        return '' +
+          '<div class="flex gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-800">' +
+            '<span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-xs font-black text-white" style="background:' + g.accent + (i ? (';opacity:' + (1 - i * 0.18)) : '') + '">' + f + '</span>' +
+            '<div class="min-w-0">' +
+              '<p class="text-sm font-bold text-slate-800 dark:text-slate-100">' + FN_ROLES[i] + ' · ' + esc(info.name) + '</p>' +
+              '<p class="text-xs text-slate-500 dark:text-slate-400">' + esc(info.desc) + ' <span class="text-slate-400">— ' + FN_ROLE_DESC[i] + '</span></p>' +
+            '</div>' +
+          '</div>';
+      }).join('');
+    }
+
+    function listHTML(title, arr, dotClass) {
+      return '' +
+        '<div>' +
+          '<h4 class="mb-2 text-sm font-bold text-slate-400">' + esc(title) + '</h4>' +
+          '<ul class="space-y-1.5">' +
+            arr.map(function (t) {
+              return '<li class="flex gap-2 text-sm text-slate-600 dark:text-slate-300"><span class="' + dotClass + '">•</span><span>' + esc(t) + '</span></li>';
+            }).join('') +
+          '</ul>' +
+        '</div>';
+    }
+
+    function matchHTML(code) {
+      var r = RESULTS[code];
+      return r.match.map(function (m) {
+        var g = groupOf(m.c);
+        return '' +
+          '<button type="button" data-type-link="' + m.c + '" class="type-link flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800">' +
+            '<span class="rounded-lg px-2 py-1 text-xs font-black text-white" style="background:' + g.accent + '">' + m.c + '</span>' +
+            '<span class="min-w-0 flex-1"><span class="text-sm font-bold text-slate-800 dark:text-slate-100">' + esc(RESULTS[m.c].alias) + '</span><span class="block text-xs text-slate-500 dark:text-slate-400">' + esc(m.r) + '</span></span>' +
+            '<span class="text-slate-300">›</span>' +
+          '</button>';
+      }).join('');
+    }
+
+    function typeDetailBodyHTML(code) {
+      var r = RESULTS[code];
+      return '' +
+        '<div class="rounded-2xl bg-slate-50 p-5 dark:bg-slate-800/50">' +
+          '<p class="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">' + esc(r.sum) + '</p>' +
+        '</div>' +
+        '<div class="grid gap-5 sm:grid-cols-2">' +
+          listHTML('강점', r.str, 'text-emerald-500') +
+          listHTML('조심할 점', r.weak, 'text-rose-400') +
+        '</div>' +
+        '<div>' +
+          '<h4 class="mb-2 text-sm font-bold text-slate-400">인지기능 스택</h4>' +
+          '<div class="space-y-2">' + functionStackHTML(code) + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<h4 class="mb-2 text-sm font-bold text-slate-400">어울리는 직업·분야</h4>' +
+          '<div class="flex flex-wrap gap-2">' + chips(r.job, 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300') + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<h4 class="mb-1 text-sm font-bold text-slate-400">이 유형으로 자주 언급되는 인물</h4>' +
+          '<p class="mb-2 text-xs text-slate-400">※ 대중적으로 회자되는 추정으로, 공식 검사 결과가 아닙니다.</p>' +
+          '<div class="flex flex-wrap gap-2">' + chips(r.fam, 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300') + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<h4 class="mb-2 text-sm font-bold text-slate-400">잘 맞는 유형</h4>' +
+          '<div class="space-y-2">' + matchHTML(code) + '</div>' +
+        '</div>' +
+        listHTML('성장을 위한 조언', r.grow, 'text-indigo-500');
+    }
+
+    function allTypesGridHTML() {
+      var order = ['NT', 'NF', 'SJ', 'SP'];
+      var byGroup = { NT: [], NF: [], SJ: [], SP: [] };
+      Object.keys(RESULTS).forEach(function (code) { byGroup[groupOf(code).key].push(code); });
+      return order.map(function (gk) {
+        var g = GROUPS[gk];
+        return '' +
+          '<div class="mb-5">' +
+            '<p class="mb-2 flex items-center gap-2 text-sm font-bold" style="color:' + g.accent + '">' +
+              '<span class="inline-block h-2.5 w-2.5 rounded-full" style="background:' + g.accent + '"></span>' + g.name + ' <span class="font-normal text-slate-400">' + esc(g.desc) + '</span>' +
+            '</p>' +
+            '<div class="grid grid-cols-2 gap-2 sm:grid-cols-4">' +
+              byGroup[gk].map(function (code) {
+                return '<button type="button" data-type-link="' + code + '" class="type-link rounded-xl border border-slate-200 p-3 text-left transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:hover:bg-slate-800">' +
+                  '<span class="block text-base font-black" style="color:' + g.accent + '">' + code + '</span>' +
+                  '<span class="block text-xs text-slate-500 dark:text-slate-400">' + esc(RESULTS[code].alias) + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+      }).join('');
+    }
+
+    /* =========================================================
+       10. 결과 화면 렌더링
+    ========================================================= */
+    function renderResultScreen(code, counts) {
+      var r = RESULTS[code];
+      var sharedNote = state.shared
+        ? '<p class="mb-4 rounded-xl bg-indigo-50 px-4 py-3 text-center text-sm font-semibold text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300">공유된 결과를 보고 있어요. 아래 버튼으로 나도 검사해 보세요.</p>'
+        : '';
+
+      var graphSection = counts
+        ? '<section class="mt-6"><h3 class="mb-3 text-sm font-bold tracking-widest text-slate-400">성향 비율</h3>' + graphHTML(counts) + '</section>'
+        : '';
+
+      el.result.innerHTML = '' +
+        '<div class="pop rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:p-8">' +
+          sharedNote +
+          typeHeaderHTML(code, true) +
+          graphSection +
+          '<section class="mt-8 space-y-6">' + typeDetailBodyHTML(code) + '</section>' +
+
+          '<section class="mt-8 flex flex-col gap-3 sm:flex-row">' +
+            '<button id="copy-btn" class="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 px-6 py-4 text-base font-bold text-white shadow-lg shadow-indigo-300/50 transition hover:from-indigo-600 hover:to-purple-600 active:scale-[.98] dark:shadow-none">🔗 결과 링크 복사</button>' +
+            '<button id="share-btn" class="flex flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-6 py-4 text-base font-bold text-slate-600 transition hover:bg-slate-50 active:scale-[.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">📤 공유하기</button>' +
+            '<button id="restart-btn" class="flex flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-6 py-4 text-base font-bold text-slate-600 transition hover:bg-slate-50 active:scale-[.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">↺ ' + (state.shared ? '나도 검사하기' : '다시하기') + '</button>' +
+          '</section>' +
+        '</div>' +
+
+        '<div class="mt-8 rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-8">' +
+          '<h3 class="mb-1 text-lg font-extrabold text-slate-900 dark:text-white">16가지 유형 전체 살펴보기</h3>' +
+          '<p class="mb-5 text-sm text-slate-500 dark:text-slate-400">카드를 누르면 유형별 상세 설명이 열립니다.</p>' +
+          allTypesGridHTML() +
+        '</div>' +
+
+        '<p class="mt-8 text-center text-xs leading-relaxed text-slate-400 dark:text-slate-500">이 결과는 융·마이어스 이론을 참고한 간이 검사 결과이며 정식 MBTI® 진단이 아닙니다. 자기 이해를 돕는 참고 자료로만 활용하세요.</p>';
+
+      // 바 애니메이션
       requestAnimationFrame(function () {
-        var fills = el.resultGraph.querySelectorAll('.bar-fill');
-        fills.forEach(function (f) {
-          var w = f.style.width;
-          f.style.width = '0%';
+        el.result.querySelectorAll('.bar-fill').forEach(function (f) {
+          var w = f.style.width; f.style.width = '0%';
           requestAnimationFrame(function () { f.style.width = w; });
         });
       });
-    }
 
-    function finishQuiz() {
-      var res = computeResult();
-      // 결과 코드를 URL 쿼리에 반영 (공유용)
-      try {
-        var params = new URLSearchParams();
-        params.set('type', res.code);
-        params.set('sc', [
-          res.counts.E, res.counts.S, res.counts.T, res.counts.J
-        ].join('-'));
-        var newUrl = location.pathname + '?' + params.toString();
-        history.replaceState(null, '', newUrl);
-      } catch (e) { /* 무시 */ }
+      // 이벤트 바인딩
+      var copyBtn = $('copy-btn'), shareBtn = $('share-btn'), restartBtn = $('restart-btn');
+      if (copyBtn) copyBtn.addEventListener('click', function () { copyLink(code); });
+      if (shareBtn) shareBtn.addEventListener('click', function () { shareResult(code); });
+      if (restartBtn) restartBtn.addEventListener('click', resetAll);
+      el.result.querySelectorAll('.type-link').forEach(function (b) {
+        b.addEventListener('click', function () { openModal(b.getAttribute('data-type-link')); });
+      });
 
-      renderResult(res.code, res.counts);
       showScreen(el.result);
     }
 
     /* =========================================================
-       8. 리셋
+       11. 모달 (유형 상세)
     ========================================================= */
+    var lastFocused = null;
+    function openModal(code) {
+      if (!RESULTS[code]) return;
+      lastFocused = document.activeElement;
+      el.modalTitle.innerHTML = typeHeaderHTML(code, false);
+      el.modalBody.innerHTML = typeDetailBodyHTML(code);
+      el.modalBody.querySelectorAll('.type-link').forEach(function (b) {
+        b.addEventListener('click', function () { openModal(b.getAttribute('data-type-link')); });
+      });
+      el.modal.classList.remove('hidden');
+      el.modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      el.modalClose.focus();
+      el.modal.scrollTop = 0;
+    }
+    function closeModal() {
+      el.modal.classList.add('hidden');
+      el.modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastFocused && lastFocused.focus) lastFocused.focus();
+    }
+    el.modalClose.addEventListener('click', closeModal);
+    el.modal.addEventListener('click', function (e) { if (e.target === el.modal) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !el.modal.classList.contains('hidden')) closeModal();
+    });
+
+    /* =========================================================
+       12. 완료 / 리셋 / URL
+    ========================================================= */
+    function buildShareUrl(code) {
+      var params = new URLSearchParams();
+      params.set('type', code);
+      var ans = state.answers.map(function (a) { return a || '-'; }).join('');
+      if (ans.indexOf('-') === -1) params.set('ans', ans);
+      return location.origin + location.pathname + '?' + params.toString();
+    }
+    function finishQuiz() {
+      state.shared = false;
+      var counts = computeCounts();
+      var code = codeFromCounts(counts);
+      try { history.replaceState(null, '', buildShareUrl(code)); } catch (e) {}
+      renderResultScreen(code, counts);
+    }
     function resetAll() {
       state.current = 0;
       state.answers = new Array(QUESTIONS.length).fill(null);
+      state.shared = false;
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
       showScreen(el.intro);
     }
 
     /* =========================================================
-       9. 링크 복사 + 토스트
+       13. 링크 복사 / 공유 / 토스트
     ========================================================= */
     var toastTimer = null;
     function showToast(msg) {
       el.toast.textContent = msg;
       el.toast.style.opacity = '1';
       el.toast.style.transform = 'translate(-50%, 0)';
-      if (toastTimer) window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(function () {
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
         el.toast.style.opacity = '0';
         el.toast.style.transform = 'translate(-50%, 16px)';
-      }, 2000);
+      }, 2200);
     }
-
-    function copyResultLink() {
-      var url = location.href;
-
-      function done() { showToast('링크가 복사되었습니다 ✓'); }
-      function fail() { showToast('복사에 실패했어요. 주소창의 링크를 이용해 주세요.'); }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done).catch(function () {
-          legacyCopy(url) ? done() : fail();
-        });
-      } else {
-        legacyCopy(url) ? done() : fail();
-      }
-    }
-
     function legacyCopy(text) {
       try {
         var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'absolute';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
         return ok;
-      } catch (e) {
-        return false;
+      } catch (e) { return false; }
+    }
+    function copyLink(code) {
+      var url = buildShareUrl(code);
+      var ok = function () { showToast('결과 링크가 복사되었습니다 ✓'); };
+      var no = function () { showToast('복사에 실패했어요. 주소창의 링크를 이용해 주세요.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(ok).catch(function () { legacyCopy(url) ? ok() : no(); });
+      } else { legacyCopy(url) ? ok() : no(); }
+    }
+    function shareResult(code) {
+      var r = RESULTS[code];
+      var url = buildShareUrl(code);
+      var text = '나의 성격유형은 ' + code + ' (' + r.alias + ') — ' + r.tag;
+      if (navigator.share) {
+        navigator.share({ title: 'MBTI 성격유형 검사 결과', text: text, url: url }).catch(function () {});
+      } else {
+        copyLink(code);
       }
     }
 
     /* =========================================================
-       10. 공유 링크로 접속한 경우 결과 바로 표시
+       14. 공유 링크로 접속 시 결과 표시
     ========================================================= */
     function tryLoadFromUrl() {
       try {
-        var params = new URLSearchParams(location.search);
-        var code = (params.get('type') || '').toUpperCase();
+        var p = new URLSearchParams(location.search);
+        var code = (p.get('type') || '').toUpperCase();
         if (!/^[EI][SN][TF][JP]$/.test(code) || !RESULTS[code]) return false;
 
-        // 점수 파라미터가 있으면 사용, 없으면 승리 성향을 최대치로 표시
-        var counts = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
-        var sc = (params.get('sc') || '').split('-').map(function (n) {
-          return Math.max(0, Math.min(3, parseInt(n, 10)));
-        });
-
-        if (sc.length === 4 && sc.every(function (n) { return !isNaN(n); })) {
-          counts.E = sc[0]; counts.I = 3 - sc[0];
-          counts.S = sc[1]; counts.N = 3 - sc[1];
-          counts.T = sc[2]; counts.F = 3 - sc[2];
-          counts.J = sc[3]; counts.P = 3 - sc[3];
-        } else {
-          // fallback: 코드의 각 글자를 3:0으로
-          ['EI', 'SN', 'TF', 'JP'].forEach(function (dim, i) {
-            var d = DIM_INFO[dim];
-            if (code.indexOf(d.left) !== -1) { counts[d.left] = 3; counts[d.right] = 0; }
-            else { counts[d.left] = 0; counts[d.right] = 3; }
-          });
+        var ans = (p.get('ans') || '').toUpperCase();
+        if (ans.length === QUESTIONS.length) {
+          var valid = true;
+          for (var i = 0; i < ans.length; i++) {
+            if (POLE_OF[i].indexOf(ans[i]) === -1) { valid = false; break; }
+          }
+          if (valid) {
+            state.answers = ans.split('');
+            state.shared = false;
+            var counts = computeCounts();
+            renderResultScreen(codeFromCounts(counts), counts);
+            return true;
+          }
         }
-
-        renderResult(code, counts);
-        showScreen(el.result);
+        // 답안 없이 type 만 있을 때: 공유 보기 모드 (그래프 없음)
+        state.shared = true;
+        renderResultScreen(code, null);
         return true;
-      } catch (e) {
-        return false;
-      }
+      } catch (e) { return false; }
     }
 
     /* =========================================================
-       11. 이벤트 바인딩
+       15. 초기화 & 전역 이벤트
     ========================================================= */
+    function setTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      try { localStorage.setItem('mbti-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+    el.themeToggle.addEventListener('click', function () {
+      setTheme(!document.documentElement.classList.contains('dark'));
+    });
+
     el.startBtn.addEventListener('click', function () {
       state.current = 0;
       state.answers = new Array(QUESTIONS.length).fill(null);
+      state.shared = false;
       renderQuestion();
       showScreen(el.quiz);
     });
-
+    el.brandBtn.addEventListener('click', resetAll);
     el.choiceBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        selectChoice(btn.getAttribute('data-type'));
-      });
+      btn.addEventListener('click', function () { selectChoice(btn.getAttribute('data-type')); });
     });
-
     el.prevBtn.addEventListener('click', goPrev);
     el.quizRestartBtn.addEventListener('click', resetAll);
-    el.restartBtn.addEventListener('click', resetAll);
-    el.copyBtn.addEventListener('click', copyResultLink);
 
-    /* =========================================================
-       12. 초기화
-    ========================================================= */
-    if (!tryLoadFromUrl()) {
-      showScreen(el.intro);
-    }
+    document.addEventListener('keydown', function (e) {
+      if (el.quiz.classList.contains('hidden')) return;
+      var k = e.key.toLowerCase();
+      if (k === 'a' || k === '1') { e.preventDefault(); selectChoice(QUESTIONS[state.current].a.type); }
+      else if (k === 'b' || k === '2') { e.preventDefault(); selectChoice(QUESTIONS[state.current].b.type); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
+    });
+
+    renderIntroStatic();
+    if (!tryLoadFromUrl()) showScreen(el.intro);
   })();
   </script>
 </body>
