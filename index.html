@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 성격 유형 알아보기 | 16가지 성격 유형 간이 검사</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { -webkit-text-size-adjust: 100%; }
+    body { -webkit-font-smoothing: antialiased; }
+    .screen { transition: opacity .22s ease, transform .22s ease; }
+    .screen.is-hidden { opacity: 0; transform: translateY(8px); pointer-events: none; }
+    .bar-fill { transition: width .6s cubic-bezier(.22,1,.36,1); }
+    .toast { transition: opacity .3s ease, transform .3s ease; }
+    @keyframes pop { 0% { transform: scale(.96); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .pop { animation: pop .28s ease both; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 text-slate-800 font-sans">
+
+  <div class="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center px-4 py-8 sm:py-12">
+
+    <!-- ================= INTRO SCREEN ================= -->
+    <section id="intro-screen" class="screen w-full">
+      <div class="pop rounded-3xl border border-white/60 bg-white/80 p-8 shadow-xl shadow-indigo-200/50 backdrop-blur-sm sm:p-12">
+        <div class="mb-6 flex justify-center">
+          <span class="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-500 text-4xl shadow-lg shadow-indigo-300/50">🧭</span>
+        </div>
+        <p class="mb-2 text-center text-sm font-semibold tracking-widest text-indigo-500">16 PERSONALITIES · 간이 검사</p>
+        <h1 class="mb-4 text-center text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
+          나의 성격 유형<br class="sm:hidden" /> 알아보기
+        </h1>
+        <p class="mx-auto mb-8 max-w-md text-center text-base leading-relaxed text-slate-500">
+          12개의 간단한 질문으로 나의 성향을 4가지 축(E/I · S/N · T/F · J/P)으로 분석합니다.
+          약 2분이면 충분해요. 지금 바로 나를 대표하는 4글자를 확인해 보세요.
+        </p>
+        <button id="start-btn"
+          class="group flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 px-6 py-4 text-lg font-bold text-white shadow-lg shadow-indigo-300/50 transition hover:from-indigo-600 hover:to-purple-600 hover:shadow-xl active:scale-[.98]">
+          테스트 시작하기
+          <span class="transition group-hover:translate-x-1">→</span>
+        </button>
+        <p class="mt-4 text-center text-xs text-slate-400">※ 본 검사는 재미를 위한 간이 버전이며 공식 MBTI 검사가 아닙니다.</p>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ SCREEN ================= -->
+    <section id="quiz-screen" class="screen is-hidden hidden w-full">
+      <div class="rounded-3xl border border-white/60 bg-white/80 p-6 shadow-xl shadow-indigo-200/50 backdrop-blur-sm sm:p-10">
+        <!-- Progress -->
+        <div class="mb-8">
+          <div class="mb-2 flex items-center justify-between text-sm font-semibold text-slate-500">
+            <span>진행률</span>
+            <span><span id="progress-current">1</span> / 12</span>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+            <div id="progress-bar" class="bar-fill h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width: 8.333%"></div>
+          </div>
+        </div>
+
+        <!-- Question -->
+        <div id="question-block">
+          <p class="mb-2 text-sm font-bold tracking-widest text-indigo-500">Q<span id="q-number">1</span></p>
+          <h2 id="q-text" class="mb-8 text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl">질문 내용</h2>
+
+          <div class="flex flex-col gap-3">
+            <button data-choice="a"
+              class="choice-btn group w-full rounded-2xl border-2 border-slate-200 bg-white px-5 py-4 text-left text-base font-medium text-slate-700 transition hover:border-indigo-400 hover:bg-indigo-50 hover:shadow-md active:scale-[.99] sm:text-lg">
+              <span class="mr-3 inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-500 transition group-hover:bg-indigo-500 group-hover:text-white">A</span>
+              <span data-choice-text="a">선택지 A</span>
+            </button>
+            <button data-choice="b"
+              class="choice-btn group w-full rounded-2xl border-2 border-slate-200 bg-white px-5 py-4 text-left text-base font-medium text-slate-700 transition hover:border-purple-400 hover:bg-purple-50 hover:shadow-md active:scale-[.99] sm:text-lg">
+              <span class="mr-3 inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-500 transition group-hover:bg-purple-500 group-hover:text-white">B</span>
+              <span data-choice-text="b">선택지 B</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-8 flex items-center justify-between">
+          <button id="prev-btn"
+            class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 disabled:cursor-not-allowed disabled:opacity-40">
+            ← 이전 질문
+          </button>
+          <button id="quiz-restart-btn"
+            class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-400 transition hover:bg-slate-100 hover:text-slate-600">
+            처음으로
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESULT SCREEN ================= -->
+    <section id="result-screen" class="screen is-hidden hidden w-full">
+      <div class="pop rounded-3xl border border-white/60 bg-white/80 p-6 shadow-xl shadow-indigo-200/50 backdrop-blur-sm sm:p-10">
+        <p class="mb-2 text-center text-sm font-semibold tracking-widest text-indigo-500">나의 성격 유형은</p>
+        <h2 id="result-code" class="mb-1 text-center text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500 sm:text-6xl">ENFP</h2>
+        <p id="result-alias" class="mb-6 text-center text-lg font-bold text-slate-700">재기발랄한 활동가</p>
+
+        <div class="mb-8 rounded-2xl bg-slate-50 p-5">
+          <p id="result-desc" class="text-[15px] leading-relaxed text-slate-600">설명</p>
+        </div>
+
+        <h3 class="mb-4 text-sm font-bold tracking-widest text-slate-400">성향 비율</h3>
+        <div id="result-graph" class="mb-8 flex flex-col gap-5"></div>
+
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <button id="copy-btn"
+            class="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 px-6 py-4 text-base font-bold text-white shadow-lg shadow-indigo-300/50 transition hover:from-indigo-600 hover:to-purple-600 active:scale-[.98]">
+            🔗 결과 링크 복사하기
+          </button>
+          <button id="restart-btn"
+            class="flex flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-6 py-4 text-base font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 active:scale-[.98]">
+            ↺ 테스트 다시하기
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast pointer-events-none fixed bottom-8 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white opacity-0 shadow-xl">
+    링크가 복사되었습니다 ✓
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================
+       1. 질문 데이터 (총 12문항: E/I, S/N, T/F, J/P 각 3문항)
+       각 문항의 a/b 선택지는 해당 축의 한쪽 성향 글자를 부여한다.
+    ========================================================= */
+    var QUESTIONS = [
+      // ---------- E / I ----------
+      {
+        dim: 'EI',
+        text: '주말에 지친 에너지를 채우는 방법에 더 가까운 것은?',
+        a: { text: '친구나 사람들을 만나 함께 시간을 보낸다.', type: 'E' },
+        b: { text: '집에서 혼자만의 시간을 보내며 재충전한다.', type: 'I' }
+      },
+      {
+        dim: 'EI',
+        text: '처음 보는 사람들과 한 자리에 있을 때 나는?',
+        a: { text: '먼저 말을 걸고 대화를 주도하는 편이다.', type: 'E' },
+        b: { text: '상대가 말을 걸어올 때까지 조용히 기다린다.', type: 'I' }
+      },
+      {
+        dim: 'EI',
+        text: '새로운 생각이 떠올랐을 때 나는?',
+        a: { text: '일단 말로 꺼내 놓으면서 생각을 정리한다.', type: 'E' },
+        b: { text: '머릿속에서 충분히 정리한 뒤에 이야기한다.', type: 'I' }
+      },
+
+      // ---------- S / N ----------
+      {
+        dim: 'SN',
+        text: '어떤 설명을 들을 때 더 편안한가?',
+        a: { text: '구체적인 사실과 실제 사례가 담긴 설명.', type: 'S' },
+        b: { text: '전체적인 맥락과 숨은 의미가 담긴 설명.', type: 'N' }
+      },
+      {
+        dim: 'SN',
+        text: '일을 진행하는 방식으로 더 나다운 것은?',
+        a: { text: '검증된 방법으로 순서대로 차근차근 한다.', type: 'S' },
+        b: { text: '새로운 방식이나 더 나은 방법을 자꾸 시도한다.', type: 'N' }
+      },
+      {
+        dim: 'SN',
+        text: '여행을 앞두고 내 머릿속은?',
+        a: { text: '준비물, 예산, 동선 등 현실적인 것에 집중한다.', type: 'S' },
+        b: { text: '그곳에서 펼쳐질 장면들을 상상하며 설렌다.', type: 'N' }
+      },
+
+      // ---------- T / F ----------
+      {
+        dim: 'TF',
+        text: '친구가 고민을 털어놓을 때 나는 주로?',
+        a: { text: '문제의 원인을 짚고 해결책을 함께 찾는다.', type: 'T' },
+        b: { text: '먼저 그 마음에 공감하고 위로해 준다.', type: 'F' }
+      },
+      {
+        dim: 'TF',
+        text: '중요한 결정을 내릴 때 더 크게 작용하는 것은?',
+        a: { text: '객관적인 사실과 논리적인 근거.', type: 'T' },
+        b: { text: '관련된 사람들의 감정과 관계.', type: 'F' }
+      },
+      {
+        dim: 'TF',
+        text: '누군가에게 피드백을 줄 때 나는?',
+        a: { text: '돌려 말하기보다 솔직하고 명확하게 전한다.', type: 'T' },
+        b: { text: '상대가 상처받지 않도록 표현을 고른다.', type: 'F' }
+      },
+
+      // ---------- J / P ----------
+      {
+        dim: 'JP',
+        text: '나의 평소 일상에 더 가까운 모습은?',
+        a: { text: '세운 계획과 일정에 따라 움직인다.', type: 'J' },
+        b: { text: '그때그때 상황에 맞춰 유연하게 흘러간다.', type: 'P' }
+      },
+      {
+        dim: 'JP',
+        text: '해야 할 일이 생겼을 때 나는?',
+        a: { text: '미리 끝내 두어야 마음이 놓인다.', type: 'J' },
+        b: { text: '마감이 다가와야 오히려 집중이 잘 된다.', type: 'P' }
+      },
+      {
+        dim: 'JP',
+        text: '내가 선호하는 여행 스타일은?',
+        a: { text: '시간대별로 동선까지 촘촘하게 계획한다.', type: 'J' },
+        b: { text: '큰 틀만 정하고 나머지는 즉흥적으로 즐긴다.', type: 'P' }
+      }
+    ];
+
+    /* =========================================================
+       2. 16개 유형별 결과 데이터
+    ========================================================= */
+    var RESULTS = {
+      ISTJ: {
+        alias: '청렴결백한 논리주의자',
+        desc: '사실과 원칙을 중시하며 맡은 일은 끝까지 책임집니다. 조용하지만 성실하고, 체계와 규칙 안에서 안정감을 느낍니다. 감정 표현은 서툴러도 신뢰만큼은 확실하게 쌓아 가는 사람입니다. 검증된 방식으로 꾸준히 성과를 만들어 냅니다.'
+      },
+      ISFJ: {
+        alias: '용감한 수호자',
+        desc: '주변 사람을 세심하게 챙기고 헌신하는 따뜻한 조력자입니다. 드러나지 않는 곳에서 묵묵히 돕고, 약속과 책임을 소중히 여깁니다. 갈등을 피하고 안정을 추구하지만, 지켜야 할 것 앞에서는 누구보다 단단해집니다.'
+      },
+      INFJ: {
+        alias: '선의의 옹호자',
+        desc: '깊은 통찰과 신념을 지닌 이상주의자입니다. 사람의 마음과 상황의 본질을 잘 읽어 내며, 의미 있는 변화를 조용히 추구합니다. 소수의 관계에 깊이 몰입하고, 자신의 가치와 어긋나는 일에는 좀처럼 타협하지 않습니다.'
+      },
+      INTJ: {
+        alias: '용의주도한 전략가',
+        desc: '큰 그림을 그리고 장기적인 목표를 향해 치밀하게 움직입니다. 독립적이고 분석적이며, 비효율과 불합리를 견디지 못합니다. 말수는 적지만 머릿속에는 늘 여러 수 앞을 내다보는 계획이 돌아가고 있습니다.'
+      },
+      ISTP: {
+        alias: '만능 재주꾼',
+        desc: '직접 손으로 만지고 해결하는 데 능한 실용주의자입니다. 위기 상황에서도 침착하게 원리를 파악해 문제를 풉니다. 불필요한 말과 규칙을 싫어하고, 자유롭게 움직일 수 있는 환경에서 진가를 발휘합니다.'
+      },
+      ISFP: {
+        alias: '호기심 많은 예술가',
+        desc: '온화하고 겸손하며, 지금 이 순간의 감각과 아름다움을 즐깁니다. 자신만의 가치관은 뚜렷하지만 남에게 강요하지 않습니다. 경쟁보다 조화를 원하고, 말보다 행동과 취향으로 자신을 표현하는 사람입니다.'
+      },
+      INFP: {
+        alias: '열정적인 중재자',
+        desc: '따뜻한 마음과 굳은 신념을 함께 지닌 이상주의자입니다. 겉으로는 조용해 보여도 내면에는 뜨거운 가치와 상상이 흐릅니다. 사람과 세상의 가능성을 믿으며, 자신이 옳다고 느끼는 일에는 놀라운 헌신을 보입니다.'
+      },
+      INTP: {
+        alias: '논리적인 사색가',
+        desc: '호기심이 많고 개념과 원리를 파고드는 것을 즐깁니다. 기존의 틀을 의심하고 더 정확한 설명을 찾으려 합니다. 현실적인 잡무에는 관심이 적지만, 흥미로운 문제 앞에서는 시간 가는 줄 모르고 몰입합니다.'
+      },
+      ESTP: {
+        alias: '모험을 즐기는 사업가',
+        desc: '에너지가 넘치고 상황 판단이 빠른 행동파입니다. 이론보다 실전, 계획보다 실행을 선호하며 위기에서 오히려 활기를 띱니다. 사람들과 어울리기를 좋아하고, 지루한 것을 가장 참지 못합니다.'
+      },
+      ESFP: {
+        alias: '자유로운 영혼의 연예인',
+        desc: '분위기를 밝히는 데 타고난 사교적인 사람입니다. 현재의 즐거움을 만끽하고, 주변 사람까지 함께 신나게 만듭니다. 계획에 얽매이기보다 즉흥적으로 움직이며, 따뜻한 관심과 반응에서 큰 힘을 얻습니다.'
+      },
+      ENFP: {
+        alias: '재기발랄한 활동가',
+        desc: '가능성과 아이디어에 눈을 반짝이는 열정적인 사람입니다. 사람에 대한 관심이 크고, 새로운 만남과 경험에서 에너지를 얻습니다. 틀에 갇히는 것을 싫어하며, 하고 싶은 일이 생기면 주변까지 끌어들여 추진합니다.'
+      },
+      ENTP: {
+        alias: '뜨거운 논쟁을 즐기는 변론가',
+        desc: '순발력 있고 아이디어가 넘치는 토론가입니다. 익숙한 통념에 반문하고 새로운 관점을 던지는 데서 재미를 느낍니다. 도전과 변화를 즐기지만, 반복되는 마무리 작업은 지루해하는 경향이 있습니다.'
+      },
+      ESTJ: {
+        alias: '엄격한 관리자',
+        desc: '현실적이고 결단력 있는 조직가입니다. 목표와 규칙을 분명히 하고, 사람과 자원을 효율적으로 움직여 성과를 냅니다. 책임감이 강하며, 애매하게 흘러가는 상황을 정리해 앞으로 나아가게 만듭니다.'
+      },
+      ESFJ: {
+        alias: '사교적인 외교관',
+        desc: '주변을 살뜰히 챙기고 분위기를 조화롭게 유지하는 사람입니다. 사람들의 필요를 잘 알아채고 실질적인 도움을 줍니다. 소속감과 인정을 중요하게 여기며, 관계가 원만할 때 가장 큰 안정감을 느낍니다.'
+      },
+      ENFJ: {
+        alias: '정의로운 사회운동가',
+        desc: '사람의 성장을 돕고 이끄는 데 재능이 있는 따뜻한 리더입니다. 공감 능력이 뛰어나고, 공동의 목표를 향해 사람들을 하나로 모읍니다. 타인의 기대를 크게 의식하지만, 옳다고 믿는 방향으로 집단을 설득해 냅니다.'
+      },
+      ENTJ: {
+        alias: '대담한 통솔자',
+        desc: '목표를 세우면 강한 추진력으로 밀어붙이는 타고난 지휘자입니다. 전체 구조를 빠르게 파악하고 비효율을 걷어냅니다. 직설적이고 자신감 있으며, 어려운 결정을 내려야 하는 자리에서 특히 빛을 발합니다.'
+      }
+    };
+
+    var DIM_INFO = {
+      EI: { left: 'E', right: 'I', leftLabel: '외향 E', rightLabel: '내향 I' },
+      SN: { left: 'S', right: 'N', leftLabel: '감각 S', rightLabel: '직관 N' },
+      TF: { left: 'T', right: 'F', leftLabel: '사고 T', rightLabel: '감정 F' },
+      JP: { left: 'J', right: 'P', leftLabel: '판단 J', rightLabel: '인식 P' }
+    };
+    var DIM_ORDER = ['EI', 'SN', 'TF', 'JP'];
+
+    /* =========================================================
+       3. 상태 및 DOM 참조
+    ========================================================= */
+    var state = {
+      current: 0,
+      answers: new Array(QUESTIONS.length).fill(null) // 각 칸에 선택한 성향 글자 저장
+    };
+
+    var el = {
+      intro: document.getElementById('intro-screen'),
+      quiz: document.getElementById('quiz-screen'),
+      result: document.getElementById('result-screen'),
+      startBtn: document.getElementById('start-btn'),
+      progressBar: document.getElementById('progress-bar'),
+      progressCurrent: document.getElementById('progress-current'),
+      qNumber: document.getElementById('q-number'),
+      qText: document.getElementById('q-text'),
+      choiceBtns: Array.prototype.slice.call(document.querySelectorAll('.choice-btn')),
+      prevBtn: document.getElementById('prev-btn'),
+      quizRestartBtn: document.getElementById('quiz-restart-btn'),
+      resultCode: document.getElementById('result-code'),
+      resultAlias: document.getElementById('result-alias'),
+      resultDesc: document.getElementById('result-desc'),
+      resultGraph: document.getElementById('result-graph'),
+      copyBtn: document.getElementById('copy-btn'),
+      restartBtn: document.getElementById('restart-btn'),
+      toast: document.getElementById('toast')
+    };
+
+    /* =========================================================
+       4. 화면 전환 유틸
+    ========================================================= */
+    function showScreen(target) {
+      [el.intro, el.quiz, el.result].forEach(function (sec) {
+        if (sec === target) {
+          sec.classList.remove('hidden');
+          // 다음 프레임에 트랜지션 적용
+          requestAnimationFrame(function () {
+            sec.classList.remove('is-hidden');
+          });
+        } else {
+          sec.classList.add('is-hidden');
+          window.setTimeout(function () {
+            if (sec.classList.contains('is-hidden')) sec.classList.add('hidden');
+          }, 240);
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================
+       5. 퀴즈 렌더링
+    ========================================================= */
+    function renderQuestion() {
+      var q = QUESTIONS[state.current];
+      var stepNo = state.current + 1;
+
+      // 진행률
+      el.progressCurrent.textContent = String(stepNo);
+      el.qNumber.textContent = String(stepNo);
+      el.progressBar.style.width = (stepNo / QUESTIONS.length * 100) + '%';
+
+      // 부드러운 문항 전환
+      var block = document.getElementById('question-block');
+      block.style.opacity = '0';
+      block.style.transform = 'translateY(8px)';
+      block.style.transition = 'opacity .2s ease, transform .2s ease';
+
+      window.setTimeout(function () {
+        el.qText.textContent = q.text;
+        el.choiceBtns.forEach(function (btn) {
+          var key = btn.getAttribute('data-choice'); // 'a' | 'b'
+          var opt = q[key];
+          btn.querySelector('[data-choice-text="' + key + '"]').textContent = opt.text;
+          btn.setAttribute('data-type', opt.type);
+
+          // 이전에 선택했던 답 하이라이트
+          if (state.answers[state.current] === opt.type) {
+            btn.classList.add('border-indigo-500', 'bg-indigo-50');
+          } else {
+            btn.classList.remove('border-indigo-500', 'bg-indigo-50');
+          }
+        });
+
+        el.prevBtn.disabled = state.current === 0;
+
+        block.style.opacity = '1';
+        block.style.transform = 'translateY(0)';
+      }, 180);
+    }
+
+    function selectChoice(type) {
+      state.answers[state.current] = type;
+
+      // 선택 피드백
+      el.choiceBtns.forEach(function (btn) {
+        if (btn.getAttribute('data-type') === type) {
+          btn.classList.add('border-indigo-500', 'bg-indigo-50');
+        } else {
+          btn.classList.remove('border-indigo-500', 'bg-indigo-50');
+        }
+      });
+
+      window.setTimeout(function () {
+        if (state.current < QUESTIONS.length - 1) {
+          state.current += 1;
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      }, 260);
+    }
+
+    function goPrev() {
+      if (state.current > 0) {
+        state.current -= 1;
+        renderQuestion();
+      }
+    }
+
+    /* =========================================================
+       6. 결과 계산
+       - 각 축별 좌/우 성향 카운트
+       - 동점 시 기본값(E, S, T, J)
+    ========================================================= */
+    function computeResult() {
+      var counts = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+
+      QUESTIONS.forEach(function (q, idx) {
+        var ans = state.answers[idx];
+        if (ans && counts.hasOwnProperty(ans)) counts[ans] += 1;
+      });
+
+      function pick(leftKey, rightKey) {
+        // 동점이면 기본값(왼쪽 = E/S/T/J) 선택
+        return counts[leftKey] >= counts[rightKey] ? leftKey : rightKey;
+      }
+
+      var code =
+        pick('E', 'I') +
+        pick('S', 'N') +
+        pick('T', 'F') +
+        pick('J', 'P');
+
+      return { code: code, counts: counts };
+    }
+
+    /* =========================================================
+       7. 결과 렌더링
+    ========================================================= */
+    function renderResult(code, counts) {
+      var info = RESULTS[code] || RESULTS.ESTJ;
+
+      el.resultCode.textContent = code;
+      el.resultAlias.textContent = info.alias;
+      el.resultDesc.textContent = info.desc;
+
+      el.resultGraph.innerHTML = '';
+
+      DIM_ORDER.forEach(function (dim) {
+        var d = DIM_INFO[dim];
+        var leftCount = counts[d.left];
+        var rightCount = counts[d.right];
+        var total = leftCount + rightCount;
+        if (total === 0) total = 1;
+
+        var leftPct = Math.round(leftCount / total * 100);
+        var rightPct = 100 - leftPct;
+
+        var winnerLeft = code.indexOf(d.left) !== -1;
+
+        var wrap = document.createElement('div');
+        wrap.innerHTML =
+          '<div class="mb-1.5 flex items-center justify-between text-sm font-bold">' +
+            '<span class="' + (winnerLeft ? 'text-indigo-600' : 'text-slate-400') + '">' + d.leftLabel + ' ' + leftPct + '%</span>' +
+            '<span class="' + (!winnerLeft ? 'text-purple-600' : 'text-slate-400') + '">' + rightPct + '% ' + d.rightLabel + '</span>' +
+          '</div>' +
+          '<div class="flex h-3.5 w-full overflow-hidden rounded-full bg-slate-100">' +
+            '<div class="bar-fill h-full bg-gradient-to-r from-indigo-500 to-indigo-400" style="width:' + leftPct + '%"></div>' +
+            '<div class="bar-fill h-full bg-gradient-to-r from-purple-400 to-purple-500" style="width:' + rightPct + '%"></div>' +
+          '</div>';
+        el.resultGraph.appendChild(wrap);
+      });
+
+      // 그래프 애니메이션 트리거
+      requestAnimationFrame(function () {
+        var fills = el.resultGraph.querySelectorAll('.bar-fill');
+        fills.forEach(function (f) {
+          var w = f.style.width;
+          f.style.width = '0%';
+          requestAnimationFrame(function () { f.style.width = w; });
+        });
+      });
+    }
+
+    function finishQuiz() {
+      var res = computeResult();
+      // 결과 코드를 URL 쿼리에 반영 (공유용)
+      try {
+        var params = new URLSearchParams();
+        params.set('type', res.code);
+        params.set('sc', [
+          res.counts.E, res.counts.S, res.counts.T, res.counts.J
+        ].join('-'));
+        var newUrl = location.pathname + '?' + params.toString();
+        history.replaceState(null, '', newUrl);
+      } catch (e) { /* 무시 */ }
+
+      renderResult(res.code, res.counts);
+      showScreen(el.result);
+    }
+
+    /* =========================================================
+       8. 리셋
+    ========================================================= */
+    function resetAll() {
+      state.current = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      showScreen(el.intro);
+    }
+
+    /* =========================================================
+       9. 링크 복사 + 토스트
+    ========================================================= */
+    var toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.style.opacity = '1';
+      el.toast.style.transform = 'translate(-50%, 0)';
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () {
+        el.toast.style.opacity = '0';
+        el.toast.style.transform = 'translate(-50%, 16px)';
+      }, 2000);
+    }
+
+    function copyResultLink() {
+      var url = location.href;
+
+      function done() { showToast('링크가 복사되었습니다 ✓'); }
+      function fail() { showToast('복사에 실패했어요. 주소창의 링크를 이용해 주세요.'); }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () {
+          legacyCopy(url) ? done() : fail();
+        });
+      } else {
+        legacyCopy(url) ? done() : fail();
+      }
+    }
+
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* =========================================================
+       10. 공유 링크로 접속한 경우 결과 바로 표시
+    ========================================================= */
+    function tryLoadFromUrl() {
+      try {
+        var params = new URLSearchParams(location.search);
+        var code = (params.get('type') || '').toUpperCase();
+        if (!/^[EI][SN][TF][JP]$/.test(code) || !RESULTS[code]) return false;
+
+        // 점수 파라미터가 있으면 사용, 없으면 승리 성향을 최대치로 표시
+        var counts = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+        var sc = (params.get('sc') || '').split('-').map(function (n) {
+          return Math.max(0, Math.min(3, parseInt(n, 10)));
+        });
+
+        if (sc.length === 4 && sc.every(function (n) { return !isNaN(n); })) {
+          counts.E = sc[0]; counts.I = 3 - sc[0];
+          counts.S = sc[1]; counts.N = 3 - sc[1];
+          counts.T = sc[2]; counts.F = 3 - sc[2];
+          counts.J = sc[3]; counts.P = 3 - sc[3];
+        } else {
+          // fallback: 코드의 각 글자를 3:0으로
+          ['EI', 'SN', 'TF', 'JP'].forEach(function (dim, i) {
+            var d = DIM_INFO[dim];
+            if (code.indexOf(d.left) !== -1) { counts[d.left] = 3; counts[d.right] = 0; }
+            else { counts[d.left] = 0; counts[d.right] = 3; }
+          });
+        }
+
+        renderResult(code, counts);
+        showScreen(el.result);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* =========================================================
+       11. 이벤트 바인딩
+    ========================================================= */
+    el.startBtn.addEventListener('click', function () {
+      state.current = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      renderQuestion();
+      showScreen(el.quiz);
+    });
+
+    el.choiceBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectChoice(btn.getAttribute('data-type'));
+      });
+    });
+
+    el.prevBtn.addEventListener('click', goPrev);
+    el.quizRestartBtn.addEventListener('click', resetAll);
+    el.restartBtn.addEventListener('click', resetAll);
+    el.copyBtn.addEventListener('click', copyResultLink);
+
+    /* =========================================================
+       12. 초기화
+    ========================================================= */
+    if (!tryLoadFromUrl()) {
+      showScreen(el.intro);
+    }
+  })();
+  </script>
+</body>
+</html>
