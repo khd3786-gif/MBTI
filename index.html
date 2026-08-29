@@ -188,6 +188,22 @@
         </p>
       </div>
 
+      <!-- 궁합 -->
+      <h2 class="mb-1 mt-12 text-lg font-extrabold text-slate-900 dark:text-white">두 유형 궁합 보기</h2>
+      <p class="mb-4 text-sm text-slate-500 dark:text-slate-400">검사 없이도 두 유형을 골라 바로 궁합을 확인할 수 있어요.</p>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label class="block text-sm font-bold text-slate-500 dark:text-slate-400">나의 유형
+            <select id="compat-a" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-normal text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"></select>
+          </label>
+          <label class="block text-sm font-bold text-slate-500 dark:text-slate-400">상대의 유형
+            <select id="compat-b" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-normal text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"></select>
+          </label>
+        </div>
+        <div id="compat-out" class="mt-5"></div>
+        <p class="mt-4 text-center text-xs leading-relaxed text-slate-400 dark:text-slate-500">※ 네 지표의 일치·보완 관계로 계산한 참고용 지표입니다. 실제 관계는 유형보다 서로의 성숙도와 소통 방식에 더 크게 좌우됩니다.</p>
+      </div>
+
       <!-- FAQ -->
       <h2 class="mb-4 mt-12 text-lg font-extrabold text-slate-900 dark:text-white">자주 묻는 질문</h2>
       <div id="faq-list" class="space-y-2"></div>
@@ -609,6 +625,81 @@
     };
 
     /* =========================================================
+       3.5 궁합(상성) 로직
+       네 지표의 일치/보완 관계로 점수화. S/N 일치를 가장 크게 반영.
+    ========================================================= */
+    function compatScore(a, b) {
+      var s = 0, notes = [];
+
+      // 에너지 방향 (E/I)
+      if (a[0] === b[0]) {
+        s += 1;
+        notes.push({ k: '에너지 방향', good: true,
+          t: a[0] === 'E'
+            ? '둘 다 외향형이라 함께 나가 활동하며 활력을 얻습니다. 대신 서로 혼자 재충전할 시간은 챙겨 주세요.'
+            : '둘 다 내향형이라 조용한 시간을 존중해 편안합니다. 대화를 먼저 꺼내는 노력은 서로 조금 필요합니다.' });
+      } else {
+        s += 1.5;
+        notes.push({ k: '에너지 방향', good: true,
+          t: '한 명은 밖에서, 한 명은 안에서 힘을 얻어 사회생활의 균형을 잡아 줍니다. 약속 빈도만 맞추면 잘 어울립니다.' });
+      }
+
+      // 인식 방식 (S/N) — 궁합에 가장 큰 영향
+      if (a[1] === b[1]) {
+        s += 3;
+        notes.push({ k: '인식 방식', good: true,
+          t: '세상을 보는 방식이 비슷해 대화의 결이 잘 맞고 오해가 적습니다. 궁합에서 가장 크게 작용하는 부분이라 큰 강점입니다.' });
+      } else {
+        s -= 1;
+        notes.push({ k: '인식 방식', good: false,
+          t: '한 명은 현실·구체적 사실에, 한 명은 의미·가능성에 초점을 둬 대화가 자주 엇갈릴 수 있습니다. "지금 사실 얘기인지, 아이디어 얘기인지"를 짚어 주면 나아집니다.' });
+      }
+
+      // 판단 기준 (T/F)
+      if (a[2] === b[2]) {
+        s += 1.5;
+        notes.push({ k: '판단 기준', good: true,
+          t: a[2] === 'T'
+            ? '둘 다 논리를 기준으로 판단해 감정 소모 없이 빠르게 합의합니다. 대신 서로의 기분을 챙기는 말은 의식적으로 해 주세요.'
+            : '둘 다 사람과 관계를 먼저 고려해 배려가 자연스럽습니다. 냉정하게 짚어야 할 문제는 미루지 않도록 주의하세요.' });
+      } else {
+        s += 0.5;
+        notes.push({ k: '판단 기준', good: null,
+          t: '한 명은 논리, 한 명은 감정을 우선해 서로의 시야를 넓혀 줍니다. 다만 갈등 상황에서 "너무 차갑다 / 너무 감정적이다"라는 오해가 생기기 쉽습니다.' });
+      }
+
+      // 생활 양식 (J/P)
+      if (a[3] === b[3]) {
+        s += 1.5;
+        notes.push({ k: '생활 양식', good: true,
+          t: a[3] === 'J'
+            ? '둘 다 계획형이라 약속과 일정 관리가 매끄럽고 예측 가능합니다. 가끔은 계획을 깨는 여유도 필요합니다.'
+            : '둘 다 즉흥형이라 서로의 자유로움을 편하게 받아들입니다. 대신 마감·정산 같은 실무를 놓치지 않을 장치는 필요합니다.' });
+      } else {
+        s += 0.5;
+        notes.push({ k: '생활 양식', good: null,
+          t: '한 명은 계획형, 한 명은 즉흥형이라 서로의 빈틈을 메워 줍니다. 다만 여행·집안일 같은 실생활에서 마찰이 잦을 수 있어 역할을 나눠 두면 좋습니다.' });
+      }
+
+      return { score: s, notes: notes };
+    }
+
+    var COMPAT_TIERS = [
+      { min: 6.5, label: '천생연분', emoji: '💞', color: '#e11d48', desc: '세상을 보는 눈과 생활 리듬이 잘 맞아 편안하면서도 서로를 채워 주는 조합입니다.' },
+      { min: 5.0, label: '잘 맞는 편', emoji: '💚', color: '#059669', desc: '공통점이 많아 대화가 잘 통하고, 다른 부분은 오히려 서로의 균형을 잡아 줍니다.' },
+      { min: 3.5, label: '무난한 궁합', emoji: '🤝', color: '#2563eb', desc: '크게 부딪히지도, 특별히 잘 맞지도 않는 편입니다. 소통 방식을 맞춰 가면 충분히 좋은 관계가 됩니다.' },
+      { min: 2.0, label: '노력이 필요한 궁합', emoji: '🧩', color: '#d97706', desc: '기본 성향이 꽤 달라 오해가 생기기 쉽습니다. 차이를 "틀림"이 아니라 "다름"으로 받아들이는 연습이 필요합니다.' },
+      { min: -99, label: '서로 많이 다른 유형', emoji: '⚡', color: '#dc2626', desc: '사고방식과 생활 방식이 크게 달라 부딪힘이 잦을 수 있습니다. 다만 차이를 존중하면 서로에게 가장 많이 배우는 관계가 되기도 합니다.' }
+    ];
+    function compatTier(s) {
+      for (var i = 0; i < COMPAT_TIERS.length; i++) if (s >= COMPAT_TIERS[i].min) return COMPAT_TIERS[i];
+      return COMPAT_TIERS[COMPAT_TIERS.length - 1];
+    }
+    function compatIndex(s) {
+      return Math.max(5, Math.min(99, Math.round(35 + (s - 1) / 6.5 * 62)));
+    }
+
+    /* =========================================================
        4. 상태 및 DOM 참조
     ========================================================= */
     var state = {
@@ -698,6 +789,22 @@
             '<p class="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">' + esc(f[1]) + '</p>' +
           '</details>';
       }).join('');
+
+      // 두 유형 궁합 계산기
+      var selA = $('compat-a'), selB = $('compat-b'), out = $('compat-out');
+      if (selA && selB && out) {
+        selA.innerHTML = typeOptionsHTML('ENFP');
+        selB.innerHTML = typeOptionsHTML('INFJ');
+        var renderIC = function () {
+          out.innerHTML = compatCardHTML(selA.value, selB.value);
+          out.querySelectorAll('.type-link').forEach(function (b) {
+            b.addEventListener('click', function () { openModal(b.getAttribute('data-type-link')); });
+          });
+        };
+        selA.addEventListener('change', renderIC);
+        selB.addEventListener('change', renderIC);
+        renderIC();
+      }
     }
 
     /* =========================================================
@@ -773,6 +880,56 @@
     /* =========================================================
        9. 결과 / 유형 상세 HTML 빌더
     ========================================================= */
+    function typeOptionsHTML(selected) {
+      var order = ['NT', 'NF', 'SJ', 'SP'];
+      var byG = { NT: [], NF: [], SJ: [], SP: [] };
+      Object.keys(RESULTS).forEach(function (c) { byG[groupOf(c).key].push(c); });
+      return order.map(function (gk) {
+        return '<optgroup label="' + GROUPS[gk].name + '">' + byG[gk].map(function (c) {
+          return '<option value="' + c + '"' + (c === selected ? ' selected' : '') + '>' + c + ' · ' + esc(RESULTS[c].alias) + '</option>';
+        }).join('') + '</optgroup>';
+      }).join('');
+    }
+
+    function compatCardHTML(a, b) {
+      var res = compatScore(a, b);
+      var tier = compatTier(res.score);
+      var idx = compatIndex(res.score);
+      var same = a === b;
+      var notes = res.notes.map(function (n) {
+        var color = n.good === true ? '#10b981' : (n.good === false ? '#f43f5e' : '#f59e0b');
+        return '<div class="flex gap-2 rounded-xl border border-slate-200 p-3 text-xs dark:border-slate-800">' +
+            '<span class="flex-shrink-0" style="color:' + color + '">●</span>' +
+            '<span><strong class="text-slate-700 dark:text-slate-200">' + esc(n.k) + '</strong> ' +
+            '<span class="text-slate-500 dark:text-slate-400">' + esc(n.t) + '</span></span>' +
+          '</div>';
+      }).join('');
+      return '' +
+        '<div class="flex items-center justify-center gap-3">' +
+          '<span class="rounded-lg px-2.5 py-1 text-sm font-black text-white" style="background:' + groupOf(a).accent + '">' + a + '</span>' +
+          '<span class="text-slate-400">×</span>' +
+          '<span class="rounded-lg px-2.5 py-1 text-sm font-black text-white" style="background:' + groupOf(b).accent + '">' + b + '</span>' +
+        '</div>' +
+        '<p class="mt-4 text-center text-2xl font-black" style="color:' + tier.color + '">' + tier.emoji + ' ' + tier.label + '</p>' +
+        '<div class="mx-auto mt-2 h-3 w-full max-w-xs overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">' +
+          '<div class="bar-fill h-full rounded-full" style="width:' + idx + '%;background:' + tier.color + '"></div>' +
+        '</div>' +
+        '<p class="mt-1 text-center text-xs font-bold text-slate-400">궁합 지수 ' + idx + ' / 100</p>' +
+        '<p class="mx-auto mt-3 max-w-md text-center text-sm text-slate-600 dark:text-slate-300">' + esc(tier.desc) + '</p>' +
+        (same ? '<p class="mt-3 rounded-xl bg-slate-50 p-3 text-center text-xs text-slate-500 dark:bg-slate-800/50 dark:text-slate-400">같은 유형끼리는 서로를 빠르게 이해하지만, 똑같은 약점을 공유해 그 부분을 짚어 줄 사람이 없다는 점은 주의하세요.</p>' : '') +
+        '<div class="mt-4 space-y-2">' + notes + '</div>';
+    }
+
+    function hardMatchesHTML(code) {
+      var arr = Object.keys(RESULTS).filter(function (c) { return c !== code; })
+        .map(function (c) { return { c: c, s: compatScore(code, c).score }; })
+        .sort(function (x, y) { return x.s - y.s; }).slice(0, 3);
+      return arr.map(function (o) {
+        var g = groupOf(o.c);
+        return '<button type="button" data-type-link="' + o.c + '" class="type-link rounded-full px-3 py-1 text-sm font-medium" style="background:' + g.tint + ';color:' + g.accent + '">' + o.c + ' · ' + esc(RESULTS[o.c].alias) + '</button>';
+      }).join('');
+    }
+
     function typeHeaderHTML(code, big) {
       var r = RESULTS[code], g = groupOf(code);
       return '' +
@@ -876,6 +1033,8 @@
         '<div>' +
           '<h4 class="mb-2 text-sm font-bold text-slate-400">잘 맞는 유형</h4>' +
           '<div class="space-y-2">' + matchHTML(code) + '</div>' +
+          '<h4 class="mb-2 mt-4 text-sm font-bold text-slate-400">관계에 노력이 필요할 수 있는 유형</h4>' +
+          '<div class="flex flex-wrap gap-2">' + hardMatchesHTML(code) + '</div>' +
         '</div>' +
         listHTML('성장을 위한 조언', r.grow, 'text-indigo-500');
     }
@@ -931,6 +1090,13 @@
         '</div>' +
 
         '<div class="mt-8 rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-8">' +
+          '<h3 class="mb-1 text-lg font-extrabold text-slate-900 dark:text-white">' + code + ' 궁합 확인</h3>' +
+          '<p class="mb-4 text-sm text-slate-500 dark:text-slate-400">상대의 유형을 선택하면 ' + code + '와(과)의 궁합을 계산해 드려요.</p>' +
+          '<select id="result-compat-partner" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">' + typeOptionsHTML(RESULTS[code].match[0].c) + '</select>' +
+          '<div id="result-compat-out" class="mt-5"></div>' +
+        '</div>' +
+
+        '<div class="mt-8 rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-8">' +
           '<h3 class="mb-1 text-lg font-extrabold text-slate-900 dark:text-white">16가지 유형 전체 살펴보기</h3>' +
           '<p class="mb-5 text-sm text-slate-500 dark:text-slate-400">카드를 누르면 유형별 상세 설명이 열립니다.</p>' +
           allTypesGridHTML() +
@@ -954,6 +1120,18 @@
       el.result.querySelectorAll('.type-link').forEach(function (b) {
         b.addEventListener('click', function () { openModal(b.getAttribute('data-type-link')); });
       });
+
+      var partnerSel = $('result-compat-partner');
+      if (partnerSel) {
+        var renderRC = function () {
+          $('result-compat-out').innerHTML = compatCardHTML(code, partnerSel.value);
+          $('result-compat-out').querySelectorAll('.type-link').forEach(function (b) {
+            b.addEventListener('click', function () { openModal(b.getAttribute('data-type-link')); });
+          });
+        };
+        partnerSel.addEventListener('change', renderRC);
+        renderRC();
+      }
 
       showScreen(el.result);
     }
